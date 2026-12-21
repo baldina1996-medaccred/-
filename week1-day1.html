@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="bauhaus">
+  <title>Тренажёр: Артериальная гипертензия — День 1 | МЕДАККРЕД</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-white: #ffffff;
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #b80000;
+      --on-error: #ffffff;
+      --error-bg: #fce4e4;
+      --positive: #116633;
+      --positive-bg: #dff2e5;
+      --warning: #7a5600;
+      --warning-bg: #fff3bf;
+      --focus: #0055ff;
+      --font-headline: 'Rubik', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --rounded: 0.125rem;
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+      --focus-ring: 3px solid var(--focus);
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+    :focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+    .masthead {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--space-sm); border-bottom: var(--border-medium); padding-bottom: var(--space-sm);
+    }
+    .kicker-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .kicker-badge {
+      display: inline-block; background: var(--primary); color: var(--on-primary);
+      font-family: var(--font-label); font-weight: 700; font-size: var(--label-size);
+      letter-spacing: 0.04em; padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded);
+      text-transform: uppercase;
+    }
+    .deadline-badge {
+      display: inline-flex; align-items: center; gap: var(--space-xs);
+      background: var(--surface-white); color: var(--on-surface); border: var(--border-medium);
+      font-family: var(--font-label); font-weight: 700; font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded);
+    }
+    .title {
+      font-family: var(--font-headline); font-weight: 800; font-size: var(--display-size);
+      line-height: 1.05; letter-spacing: -0.025em; margin: 0; color: var(--on-surface);
+    }
+    .title mark {
+      background: var(--surface-white); color: var(--on-surface);
+      padding: 0 var(--space-xs); border: var(--border-medium); box-decoration-break: clone;
+    }
+    .subtitle { margin: 0; max-width: 70ch; font-size: var(--subhead-size); font-weight: 500; }
+    .mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+      min-height: 44px; padding: var(--space-sm) var(--space-md); border: var(--border-thick);
+      border-radius: var(--rounded); background: var(--surface-white); color: var(--on-surface);
+      font-family: var(--font-headline); font-weight: 700; font-size: var(--body-size);
+      cursor: pointer; box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn:hover:not(:disabled) { background: var(--primary); color: var(--on-primary); transform: translate(-1px, -1px); box-shadow: var(--offset-shadow); }
+    .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+    .btn-yellow { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn-active { background: var(--primary); color: var(--on-primary); box-shadow: none; transform: translate(2px, 2px); }
+    .btn-blue { background: var(--tertiary); color: var(--on-tertiary); }
+    .btn-blue:hover:not(:disabled) { background: var(--primary); color: var(--on-primary); }
+    .btn-send { background: var(--positive); color: var(--on-primary); }
+    .btn-send:hover:not(:disabled) { background: var(--primary); color: var(--on-primary); }
+    .btn-danger-armed { background: var(--error); color: var(--on-error); }
+    .workspace-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+    .workspace-main, .sidebar-panel { display: grid; gap: var(--space-md); container-type: inline-size; }
+    .block { background: var(--surface-container-low); border: var(--border-thick); border-radius: var(--rounded); box-shadow: var(--offset-shadow); padding: var(--space-lg); }
+    .block-white { background: var(--surface-white); border: var(--border-thick); border-radius: var(--rounded); box-shadow: var(--offset-shadow); padding: var(--space-lg); }
+    .block-yellow { background: var(--primary-container); color: var(--on-primary-container); border: var(--border-thick); border-radius: var(--rounded); box-shadow: var(--offset-shadow); padding: var(--space-lg); }
+    .filter-strip { display: grid; gap: var(--space-md); border-top: var(--space-sm) solid var(--tertiary); }
+    .progress-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .progress-label { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.04em; }
+    .progress-track { width: 100%; height: 18px; background: var(--surface-white); border: var(--border-medium); border-radius: var(--rounded); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--primary-container); border-right: var(--border-medium); transition: width var(--dur-short) var(--ease-out); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .filter-chip {
+      min-height: 40px; padding: var(--space-xs) var(--space-sm); border: var(--border-medium);
+      border-radius: var(--rounded); background: var(--surface-white); color: var(--on-surface);
+      font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); cursor: pointer;
+    }
+    .filter-chip:hover { background: var(--surface-container-high); }
+    .filter-chip[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--offset-shadow-sm); }
+    .question-card { display: grid; gap: var(--space-lg); border-top: var(--space-sm) solid var(--secondary); }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); border-bottom: var(--border-medium); padding-bottom: var(--space-sm); }
+    .q-num-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .q-number-badge { background: var(--primary-container); color: var(--on-primary-container); border: var(--border-medium); font-family: var(--font-headline); font-weight: 800; font-size: var(--subhead-size); padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded); font-variant-numeric: tabular-nums; }
+    .q-topic-tag { background: var(--tertiary); color: var(--on-tertiary); font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded); }
+    .q-status-tag { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); padding: var(--space-xs) var(--space-sm); border: var(--border-medium); border-radius: var(--rounded); background: var(--surface-container); color: var(--on-surface-variant); }
+    .q-status-tag[data-state="correct"] { background: var(--positive-bg); color: var(--positive); border-color: var(--positive); }
+    .q-status-tag[data-state="wrong"] { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+    .q-stem { font-family: var(--font-headline); font-weight: 700; font-size: var(--headline-size); line-height: 1.3; margin: 0; color: var(--on-surface); }
+    .options-list { display: grid; gap: var(--space-sm); }
+    .option-btn {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md);
+      width: 100%; min-height: 52px; padding: var(--space-md); text-align: left;
+      background: var(--surface-white); color: var(--on-surface); border: var(--border-medium);
+      border-radius: var(--rounded); cursor: pointer; box-shadow: var(--offset-shadow-sm);
+    }
+    .option-btn:hover:not(:disabled) { background: var(--warning-bg); transform: translate(-1px, -1px); box-shadow: var(--offset-shadow); }
+    .option-btn:disabled { cursor: default; }
+    .option-letter { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--surface-container-high); border: var(--border-medium); border-radius: var(--rounded); font-family: var(--font-label); font-weight: 700; flex-shrink: 0; }
+    .option-text { font-weight: 500; line-height: 1.4; word-break: break-word; }
+    .option-marker { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; }
+    .option-btn[data-verdict="correct"] { background: var(--positive-bg); border-color: var(--positive); box-shadow: none; }
+    .option-btn[data-verdict="correct"] .option-letter { background: var(--positive); color: var(--on-primary); border-color: var(--positive); }
+    .option-btn[data-verdict="correct"] .option-marker { color: var(--positive); }
+    .option-btn[data-verdict="wrong"] { background: var(--error-bg); border-color: var(--error); box-shadow: none; }
+    .option-btn[data-verdict="wrong"] .option-letter { background: var(--error); color: var(--on-error); border-color: var(--error); }
+    .option-btn[data-verdict="wrong"] .option-marker { color: var(--error); }
+    .explanation-box { display: grid; gap: var(--space-md); padding: var(--space-md); border: var(--border-thick); border-radius: var(--rounded); background: var(--surface-container); }
+    .explanation-box[data-verdict="correct"] { border-left: var(--space-sm) solid var(--positive); }
+    .explanation-box[data-verdict="wrong"] { border-left: var(--space-sm) solid var(--error); }
+    .verdict-title { font-family: var(--font-headline); font-weight: 800; font-size: var(--subhead-size); margin: 0; }
+    .verdict-title[data-verdict="correct"] { color: var(--positive); }
+    .verdict-title[data-verdict="wrong"] { color: var(--error); }
+    .expl-item { margin: 0; max-width: 65ch; }
+    .trap-callout { background: var(--warning-bg); border: var(--border-medium); border-left: var(--space-sm) solid var(--warning); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); }
+    .trap-label { display: block; font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); color: var(--warning); text-transform: uppercase; margin-bottom: var(--space-xs); }
+    .q-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); border-top: var(--border-medium); padding-top: var(--space-md); }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .kbd-hint { font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+    .stat-cell { background: var(--surface-white); border: var(--border-medium); border-radius: var(--rounded); padding: var(--space-sm); text-align: left; }
+    .stat-label { display: block; font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 700; }
+    .stat-value { display: block; font-family: var(--font-headline); font-weight: 800; font-size: var(--headline-size); font-variant-numeric: tabular-nums; margin-top: var(--space-xs); }
+    .stat-value.is-positive { color: var(--positive); }
+    .stat-value.is-error { color: var(--error); }
+    .nav-grid-title { font-family: var(--font-headline); font-weight: 700; font-size: var(--subhead-size); margin: 0 0 var(--space-sm) 0; }
+    .q-map-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xs); }
+    .q-map-btn { min-height: 40px; padding: var(--space-xs); border: var(--border-medium); border-radius: var(--rounded); background: var(--surface-white); font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); cursor: pointer; }
+    .q-map-btn:hover { background: var(--warning-bg); }
+    .q-map-btn[data-status="correct"] { background: var(--positive-bg); color: var(--positive); border-color: var(--positive); }
+    .q-map-btn[data-status="wrong"] { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+    .q-map-btn[aria-current="true"] { box-shadow: 0 0 0 2px var(--background), 0 0 0 5px var(--primary); background: var(--primary-container); }
+    .q-map-btn.is-dimmed { opacity: 0.35; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm); font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); }
+    .legend-item { display: inline-flex; align-items: center; gap: var(--space-xs); }
+    .legend-swatch { width: 12px; height: 12px; border: var(--border-medium); display: inline-block; }
+    .swatch-current { background: var(--primary-container); }
+    .swatch-correct { background: var(--positive-bg); border-color: var(--positive); }
+    .swatch-wrong { background: var(--error-bg); border-color: var(--error); }
+    .swatch-empty { background: var(--surface-white); }
+    .field-group { display: grid; gap: var(--space-xs); }
+    .field-label { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); }
+    .text-input { width: 100%; min-height: 44px; padding: var(--space-sm); background: var(--surface-white); border: var(--border-medium); border-radius: var(--rounded); }
+    .sidebar-actions { display: grid; gap: var(--space-sm); }
+    .view-panel[hidden] { display: none; }
+    .reference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-lg); }
+    .ref-card { border-top: var(--space-sm) solid var(--primary-container); display: grid; gap: var(--space-md); align-content: start; }
+    .ref-card h2 { font-family: var(--font-headline); font-weight: 800; font-size: var(--headline-size); margin: 0; }
+    .ref-table { width: 100%; border-collapse: collapse; }
+    .ref-table th { text-align: left; background: var(--surface-container-high); font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; padding: var(--space-sm); border-bottom: var(--border-thick); }
+    .ref-table td { padding: var(--space-sm); border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
+    .ref-list { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm); }
+    .report-shell { display: grid; gap: var(--space-lg); }
+    .report-card { background: var(--surface-white); border: var(--border-thick); border-radius: var(--rounded); box-shadow: var(--offset-shadow); overflow: hidden; }
+    .report-banner { background: var(--primary-container); border-bottom: var(--border-thick); padding: var(--space-lg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+    .report-banner h2 { font-family: var(--font-headline); font-weight: 800; font-size: var(--display-size); margin: var(--space-xs) 0 0 0; line-height: 1.05; }
+    .report-stamp { background: var(--surface-white); border: var(--border-medium); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; display: grid; gap: var(--space-xs); }
+    .report-body { padding: var(--space-lg); display: grid; gap: var(--space-lg); }
+    .submit-panel { background: var(--surface-container); border: var(--border-thick); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-sm); }
+    .submit-status { font-size: var(--body-size); font-weight: 600; margin: 0; }
+    .report-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-md); }
+    .kpi-tile { border: var(--border-thick); border-radius: var(--rounded); padding: var(--space-md); background: var(--surface-container-low); box-shadow: var(--offset-shadow-sm); }
+    .kpi-tile.is-highlight { background: var(--primary-container); }
+    .kpi-value { font-family: var(--font-headline); font-weight: 800; font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.5rem); line-height: 1.05; font-variant-numeric: tabular-nums; margin: var(--space-xs) 0; }
+    .kpi-value.is-positive { color: var(--positive); }
+    .kpi-value.is-error { color: var(--error); }
+    .topic-breakdown { display: grid; gap: var(--space-sm); border-top: var(--border-thick); padding-top: var(--space-md); }
+    .topic-row { display: grid; grid-template-columns: minmax(180px, 1.4fr) minmax(120px, 2fr) auto; align-items: center; gap: var(--space-md); padding: var(--space-xs) 0; }
+    .topic-bar-track { height: 16px; background: var(--surface-container); border: var(--border-medium); border-radius: var(--rounded); overflow: hidden; }
+    .topic-bar-fill { height: 100%; background: var(--tertiary); }
+    .topic-score-text { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); white-space: nowrap; }
+    .errors-section { display: grid; gap: var(--space-md); border-top: var(--rule-heavy); padding-top: var(--space-lg); }
+    .error-list { display: grid; gap: var(--space-md); }
+    .error-item { border: var(--border-medium); border-left: var(--space-sm) solid var(--error); background: var(--surface-container-low); padding: var(--space-md); border-radius: var(--rounded); display: grid; gap: var(--space-sm); }
+    .error-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .error-answers { display: grid; gap: var(--space-xs); }
+    .ans-wrong { color: var(--error); font-weight: 600; }
+    .ans-right { color: var(--positive); font-weight: 600; }
+    .success-banner { background: var(--positive-bg); color: var(--positive); border: var(--border-thick); border-color: var(--positive); padding: var(--space-lg); border-radius: var(--rounded); font-family: var(--font-headline); font-weight: 700; font-size: var(--subhead-size); }
+    .inline-notice { padding: var(--space-sm) var(--space-md); background: var(--warning-bg); border: var(--border-medium); border-radius: var(--rounded); font-weight: 500; }
+    @media (max-width: 900px) { .workspace-layout { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .masthead, .block, .block-white, .block-yellow, .report-body, .report-banner { padding: var(--space-md); }
+      .topic-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="kicker-row">
+          <span class="kicker-badge">МЕДАККРЕД • НЕДЕЛЯ 1 • ДЕНЬ 1 (ВТОРНИК)</span>
+          <span class="deadline-badge">Дедлайн отчёта: 23:59</span>
+        </div>
+        <div class="mode-bar" role="navigation" aria-label="Разделы тренажёра">
+          <button type="button" id="tab-trainer" class="btn btn-active" onclick="setView('trainer')">Тренажёр (46)</button>
+          <button type="button" id="tab-reference" class="btn" onclick="setView('reference')">Памятка по теме</button>
+          <button type="button" id="tab-report" class="btn" onclick="setView('report')">Итоговый отчёт</button>
+        </div>
+      </div>
+      <div>
+        <h1 class="title">Тренажёр по <mark>артериальной гипертензии</mark></h1>
+        <p class="subtitle">Пороги и правила измерения АД, степени, стадии ГБ, бессимптомное поражение органов-мишеней (ПОМ) и шкала риска SCORE — 46 тестов для подготовки к первичной аккредитации.</p>
+      </div>
+    </header>
+
+    <section id="view-trainer" class="view-panel">
+      <div class="workspace-layout">
+        <main class="workspace-main">
+          <div class="block filter-strip">
+            <div class="progress-header">
+              <span class="progress-label" id="progress-text">Отвечено 0 из 46 (0%)</span>
+              <span class="progress-label" id="filter-summary">Показано: 46 вопросов</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="chip-row" role="group" aria-label="Фильтр подтем и статуса">
+              <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" onclick="setFilter('all')">Все (46)</button>
+              <button type="button" class="filter-chip" data-filter="thresholds" aria-pressed="false" onclick="setFilter('thresholds')">Пороги АД</button>
+              <button type="button" class="filter-chip" data-filter="grades" aria-pressed="false" onclick="setFilter('grades')">Степени</button>
+              <button type="button" class="filter-chip" data-filter="stages" aria-pressed="false" onclick="setFilter('stages')">Стадии ГБ</button>
+              <button type="button" class="filter-chip" data-filter="pom" aria-pressed="false" onclick="setFilter('pom')">ПОМ</button>
+              <button type="button" class="filter-chip" data-filter="score" aria-pressed="false" onclick="setFilter('score')">Шкала SCORE</button>
+              <button type="button" class="filter-chip" data-filter="unanswered" aria-pressed="false" onclick="setFilter('unanswered')">Нерешённые</button>
+              <button type="button" class="filter-chip" data-filter="errors" aria-pressed="false" onclick="setFilter('errors')">Ошибки</button>
+            </div>
+          </div>
+
+          <article class="block-white question-card" id="question-card" aria-live="polite">
+            <div id="empty-filter-state" class="inline-notice" hidden>По выбранному фильтру вопросов нет. Нажмите «Все (46)» или выберите другую категорию.</div>
+            <div id="question-content">
+              <div class="q-meta">
+                <div class="q-num-group">
+                  <span class="q-number-badge" id="q-number-badge">Вопрос 1 из 46</span>
+                  <span class="q-topic-tag" id="q-topic-tag">Пороги и правила измерения АД</span>
+                </div>
+                <span class="q-status-tag" id="q-status-tag" data-state="pending">Ожидает ответа</span>
+              </div>
+              <h2 class="q-stem" id="q-stem" style="margin-top: var(--space-md); margin-bottom: var(--space-md);"></h2>
+              <div class="options-list" id="options-list" role="group" aria-label="Варианты ответа"></div>
+              <div id="explanation-box" class="explanation-box" hidden style="margin-top: var(--space-md);">
+                <p class="verdict-title" id="verdict-title"></p>
+                <p class="expl-item" id="expl-text"></p>
+                <div class="trap-callout">
+                  <span class="trap-label">Ловушка на аккредитации</span>
+                  <span id="trap-text"></span>
+                </div>
+              </div>
+              <div class="q-footer" style="margin-top: var(--space-lg);">
+                <div class="nav-actions">
+                  <button type="button" id="btn-prev" class="btn" onclick="prevQuestion()">← Предыдущий</button>
+                  <button type="button" id="btn-next" class="btn btn-yellow" onclick="nextQuestion()">Следующий →</button>
+                </div>
+                <span class="kbd-hint">Клавиши 1–4 для ответа, ← / → для перехода</span>
+              </div>
+            </div>
+          </article>
+        </main>
+
+        <section class="sidebar-panel" aria-label="Навигация и прогресс">
+          <div class="block-yellow">
+            <div class="stat-grid">
+              <div class="stat-cell"><span class="stat-label">Решено</span><span class="stat-value" id="stat-answered">0/46</span></div>
+              <div class="stat-cell"><span class="stat-label">Верно</span><span class="stat-value is-positive" id="stat-correct">0</span></div>
+              <div class="stat-cell"><span class="stat-label">Ошибок</span><span class="stat-value is-error" id="stat-wrong">0</span></div>
+            </div>
+          </div>
+          <div class="block">
+            <h2 class="nav-grid-title">Карта тестов (1–46)</h2>
+            <div class="q-map-grid" id="q-map-grid"></div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch swatch-current"></span> Текущий</span>
+              <span class="legend-item"><span class="legend-swatch swatch-correct"></span> Верно</span>
+              <span class="legend-item"><span class="legend-swatch swatch-wrong"></span> Ошибка</span>
+              <span class="legend-item"><span class="legend-swatch swatch-empty"></span> Не решён</span>
+            </div>
+          </div>
+          <div class="block sidebar-actions">
+            <div class="field-group">
+              <label for="student-name" class="field-label">Фамилия и имя для отчёта</label>
+              <input type="text" id="student-name" class="text-input" placeholder="Например: Соколова Анна" oninput="updateStudentName(this.value)">
+            </div>
+            <button type="button" class="btn btn-yellow" onclick="setView('report')">Открыть экран отчёта</button>
+            <button type="button" id="btn-reset" class="btn" onclick="handleResetClick(this)">Сбросить прогресс</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-reference" class="view-panel" hidden>
+      <div class="reference-grid">
+        <article class="block-white ref-card">
+          <h2>1. Пороги измерения АД</h2>
+          <table class="ref-table">
+            <thead><tr><th>Метод</th><th>САД, мм рт. ст.</th><th>ДАД, мм рт. ст.</th></tr></thead>
+            <tbody>
+              <tr><td>Офисное АД (приём)</td><td>≥ 140</td><td>≥ 90</td></tr>
+              <tr><td>Домашнее АД (СКАД)</td><td>&gt; 135</td><td>&gt; 85</td></tr>
+              <tr><td>СМАД среднесуточное</td><td>≥ 130</td><td>≥ 80</td></tr>
+              <tr><td>СМАД дневное</td><td>&gt; 135</td><td>&gt; 85</td></tr>
+              <tr><td>СМАД ночное</td><td>≥ 120</td><td>≥ 70</td></tr>
+              <tr><td>Высоко-нормальное</td><td>130–139</td><td>85–89</td></tr>
+            </tbody>
+          </table>
+          <p class="expl-item">Целевой первый уровень для всех на терапии: <strong>&lt; 140/90</strong> мм рт. ст., целевое ДАД: <strong>70–79</strong> мм рт. ст.</p>
+        </article>
+        <article class="block-white ref-card">
+          <h2>2. Степени АГ</h2>
+          <table class="ref-table">
+            <thead><tr><th>Степень</th><th>САД</th><th>ДАД</th></tr></thead>
+            <tbody>
+              <tr><td><strong>I степень</strong></td><td>140–159</td><td>90–99</td></tr>
+              <tr><td><strong>II степень</strong></td><td>160–179</td><td>100–109</td></tr>
+              <tr><td><strong>III степень</strong></td><td>≥ 180</td><td>≥ 110</td></tr>
+              <tr><td><strong>ИСАГ</strong></td><td>≥ 140</td><td>&lt; 90</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="block-white ref-card">
+          <h2>3. Стадии гипертонической болезни</h2>
+          <ul class="ref-list">
+            <li><strong>I стадия:</strong> нет ПОМ и АКС.</li>
+            <li><strong>II стадия:</strong> бессимптомное ПОМ, ХБП 3 ст. (рСКФ 30–59), СД без ПОМ.</li>
+            <li><strong>III стадия:</strong> АКС (ИМ, инсульт, ТИА, ХСН) или ХБП 4–5 ст. (рСКФ &lt; 30).</li>
+          </ul>
+        </article>
+        <article class="block-white ref-card">
+          <h2>4. Бессимптомное ПОМ и SCORE</h2>
+          <ul class="ref-list">
+            <li><strong>Сердце:</strong> ЭКГ Соколова-Лайона &gt; 3,5 мВ, RaVL &gt; 1,1 мВ, RV5/V6 &gt; RV4.</li>
+            <li><strong>Почки и глаза:</strong> МАУ 30–300 мг/сут; кровоизлияния, экссудаты.</li>
+            <li><strong>SCORE:</strong> 10-летний риск смерти от ССЗ (пол, возраст, курение, САД, общий ХС).</li>
+          </ul>
+        </article>
+      </div>
+      <div style="margin-top: var(--space-lg);">
+        <button type="button" class="btn btn-yellow" onclick="setView('trainer')">← Вернуться к 46 тестам</button>
+      </div>
+    </section>
+
+    <section id="view-report" class="view-panel" hidden>
+      <div class="report-shell">
+        <div class="report-card" id="report-card">
+          <div class="report-banner">
+            <div>
+              <span class="kicker-badge">ОТЧЁТ • НЕДЕЛЯ 1 • ДЕНЬ 1 (ВТОРНИК)</span>
+              <h2>Результат тестирования МЕДАККРЕД</h2>
+              <p style="margin: var(--space-xs) 0 0 0; font-weight: 600;">Тема: Артериальная гипертензия — пороги, степени, стадии, ПОМ и SCORE</p>
+            </div>
+            <div class="report-stamp">
+              <span id="report-student-display">Участник: не указан</span>
+              <span id="report-datetime-display">Время: —</span>
+              <span>Дедлайн сдачи: 23:59</span>
+            </div>
+          </div>
+          <div class="report-body">
+            <div class="submit-panel">
+              <div class="nav-actions" style="align-items: center;">
+                <button type="button" id="btn-send-report" class="btn btn-send" onclick="sendReportToSheet()">Отправить отчёт преподавателю</button>
+              </div>
+              <p id="submit-status" class="submit-status">Нажмите кнопку, чтобы отправить результат в таблицу учёта «3 жизней». На случай сбоя сети вы всегда можете сделать скриншот этой карточки.</p>
+            </div>
+            <div id="report-incomplete-notice" class="inline-notice" hidden></div>
+            <div class="report-kpi-grid">
+              <div class="kpi-tile is-highlight"><span class="stat-label">Решено верно из 46</span><div class="kpi-value" id="rep-correct-of-46">0 / 46</div><span class="stat-label" id="rep-answered-sub">Отвечено: 0 из 46</span></div>
+              <div class="kpi-tile"><span class="stat-label">Процент выполнения</span><div class="kpi-value is-positive" id="rep-percent">0%</div><span class="stat-label" id="rep-accuracy-sub">Точность среди решённых: 0%</span></div>
+              <div class="kpi-tile"><span class="stat-label">Количество ошибок</span><div class="kpi-value is-error" id="rep-errors-count">0</div><span class="stat-label">Требуют повторения перед сном</span></div>
+            </div>
+            <div class="topic-breakdown">
+              <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-sm) 0;">Результаты по подтемам</h3>
+              <div id="topic-breakdown-list"></div>
+            </div>
+            <div class="errors-section">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <h3 style="font-family: var(--font-headline); margin: 0;">Разбор допущенных ошибок</h3>
+                <div class="nav-actions">
+                  <button type="button" id="btn-practice-errors" class="btn btn-blue" onclick="practiceErrors()" hidden>Проработать ошибки</button>
+                  <button type="button" class="btn" onclick="exportReportTxt()">Скачать отчёт (.txt)</button>
+                </div>
+              </div>
+              <div id="report-errors-container"></div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-yellow" onclick="setView('trainer')">← Вернуться к тренажёру</button>
+          <button type="button" id="btn-reset-report" class="btn" onclick="handleResetClick(this)">Сбросить и пройти заново</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxirVIwalj9xN8u4KP9QvMh0rE3T-IT7T03uKQsN_4UGB3dK1cv-v0ySZbKS--hbqoz8g/exec';
+    const STORAGE_KEY = 'medakred_week1_day1_v1';
+    const DAY_TITLE = 'Неделя 1, День 1 (Вторник) — Артериальная гипертензия';
+
+    const TOPIC_META = {
+      thresholds: { label: 'Пороги и правила измерения АД', short: 'Пороги АД' },
+      grades:     { label: 'Степени АГ', short: 'Степени' },
+      stages:     { label: 'Стадии гипертонической болезни', short: 'Стадии ГБ' },
+      pom:        { label: 'Бессимптомное ПОМ', short: 'ПОМ' },
+      score:      { label: 'Шкала риска SCORE и факторы риска', short: 'Шкала SCORE' }
+    };
+
+    const QUESTIONS = [
+      { topic: 'thresholds', stem: 'Пороговый уровень офисного артериального давления (на приёме у врача) для диагностики артериальной гипертензии составляет (в мм рт. ст.):', options: ['≥ 140/90', '≥ 135/85', '≥ 130/80', '≥ 145/95'], correct: 0, explanation: 'Офисный порог диагностики артериальной гипертензии — САД ≥ 140 и/или ДАД ≥ 90 мм рт. ст., подтверждённые минимум на двух визитах к врачу.', trap: 'Путать офисный порог (140/90) с домашним порогом самоконтроля (> 135/85).' },
+      { topic: 'thresholds', stem: 'Диагноз «артериальная гипертензия» при домашнем контроле (СКАД) устанавливается при уровне АД более (в мм рт. ст.):', options: ['140/90', '135/85', '130/80', '150/90'], correct: 1, explanation: 'Дома отсутствует «эффект белого халата», поэтому диагностический порог для СКАД на 5 мм рт. ст. ниже офисного — более 135/85 мм рт. ст.', trap: 'Применение офисного критерия 140/90 для домашнего дневника приводит к гиподиагностике.' },
+      { topic: 'thresholds', stem: 'По данным суточного мониторирования АД (СМАД) критерием артериальной гипертензии для среднесуточного показателя является (в мм рт. ст.):', options: ['≥ 140/90', '≥ 135/85', '≥ 130/80', '≥ 120/70'], correct: 2, explanation: 'Среднесуточный показатель СМАД учитывает ночное снижение давления, поэтому пороговое значение составляет ≥ 130/80 мм рт. ст.', trap: 'Смешение среднесуточного критерия СМАД (≥ 130/80) с дневным (> 135/85) или ночным (≥ 120/70).' },
+      { topic: 'thresholds', stem: 'По данным суточного мониторирования АД (СМАД) ночным порогом для диагностики артериальной гипертензии считается уровень (в мм рт. ст.):', options: ['≥ 120/70', '≥ 130/80', '≥ 135/85', '≥ 140/90'], correct: 0, explanation: 'Во время сна давление в норме снижается, поэтому значения ≥ 120/70 мм рт. ст. в ночные часы свидетельствуют об АГ.', trap: 'Оценка ночных замеров по дневным нормам (> 135/85).' },
+      { topic: 'thresholds', stem: 'Высоко-нормальное артериальное давление диагностируют при уровне АД (в мм рт. ст.):', options: ['130/79', '130/80', '139/89', '140/90'], correct: 2, explanation: 'Диапазон 130–139 / 85–89 мм рт. ст. является пограничной зоной (высоко-нормальное АД).', trap: 'Считать 139/89 первой степенью АГ — I степень начинается с 140/90 мм рт. ст.' },
+      { topic: 'thresholds', stem: 'Диагноз «скрытой» (маскированной) артериальной гипертензии можно исключить при уровне (в мм рт. ст.):', options: ['среднесуточного АД > 135/80', 'дневного амбулаторного АД < 135/85', 'офисного АД < 140/90', 'дневного амбулаторного АД > 135/85'], correct: 1, explanation: 'Среднее дневное амбулаторное АД < 135/85 мм рт. ст. по СМАД надёжно исключает скрытую гипертензию.', trap: 'Ориентация на нормальное офисное АД (< 140/90).' },
+      { topic: 'thresholds', stem: 'Всем пациентам с АГ, получающим лечение, независимо от возраста и степени риска, рекомендуется в качестве первого целевого уровня снижать АД до значений менее (в мм рт. ст.):', options: ['140/90', '150/90', '130/80', '120/70'], correct: 0, explanation: 'Снижение АД ниже 140/90 мм рт. ст. — базовый порог безопасности.', trap: 'Путать первый обязательный порог безопасности (< 140/90) с индивидуальными целями (< 130/80).' },
+      { topic: 'thresholds', stem: 'Пациентам с артериальной гипертензией рекомендуют снижать диастолическое АД до целевых значений в диапазоне (в мм рт. ст.):', options: ['70–79', '80–89', '90–99', '60–69'], correct: 0, explanation: 'Диастолическое АД 70–79 мм рт. ст. обеспечивает достаточную коронарную перфузию.', trap: 'Стремление снизить ДАД до 60–69 мм рт. ст. ухудшает кровоснабжение миокарда.' },
+      { topic: 'thresholds', stem: 'Антигипертензивную терапию у пациентов с АГ 18–79 лет рекомендуется начинать при уровне артериального давления (в мм рт. ст.):', options: ['≥ 135 и/или ≥ 85', '≥ 140 и/или ≥ 90', '≥ 150 и/или ≥ 95', '≥ 130 и/или ≥ 80'], correct: 1, explanation: 'Порог ≥ 140 и/или ≥ 90 мм рт. ст. определяет границу старта активного лечения.', trap: 'Выбор 130/80 — это целевой ориентир, а не порог старта терапии.' },
+      { topic: 'thresholds', stem: 'При подборе антигипертензивной терапии пациентам рекомендуют проводить плановые визиты к врачу до достижения целевого АД с интервалом не реже 1 раза в:', options: ['1 неделю', '4 недели', '6 недель', '8 недель'], correct: 1, explanation: 'Интервал в 4 недели позволяет препаратам полностью раскрыть эффект.', trap: 'Слишком ранний контроль (через 1 неделю).' },
+      { topic: 'thresholds', stem: 'Контроль достижения и поддержания целевого уровня АД у пациента с артериальной гипертензией следует осуществлять посредством:', options: ['ежедневного домашнего самоконтроля АД (СКАД)', 'однократного замера в поликлинике 1 раз в 6 месяцев', 'еженедельной нагрузочной пробы на тредмиле', 'ежемесячной регистрации ЭКГ покоя'], correct: 0, explanation: 'Регулярный домашний дневник давления объективно отражает эффективность терапии.', trap: 'Полагаться исключительно на редкие визиты в поликлинику.' },
+      { topic: 'grades', stem: 'Степень артериальной гипертензии в диагнозе определяется:', options: ['цифрами систолического и/или диастолического АД', 'наличием гипертрофии левого желудочка', 'уровнем микроальбуминурии', 'перенесённым инфарктом миокарда'], correct: 0, explanation: 'Степень отражает текущую высоту цифр АД, а стадия — состояние органов-мишеней.', trap: 'Путаница между степенью и стадией.' },
+      { topic: 'grades', stem: 'Согласно классификации уровней АД, если значения САД и ДАД попадают в разные категории, то степень тяжести оценивается по:', options: ['более высокой категории', 'более низкой категории', 'уровню САД', 'уровню ДАД'], correct: 0, explanation: 'При расхождении категорий САД и ДАД степень выставляется по худшему показателю.', trap: 'Усреднять значения или выбирать только по САД.' },
+      { topic: 'grades', stem: 'Для артериальной гипертензии I степени характерны цифры АД (в мм рт. ст.):', options: ['САД 140–159 и/или ДАД 90–99', 'САД 130–139 и/или ДАД 85–89', 'САД 160–179 и/или ДАД 100–109', 'САД ≥ 180 и/или ДАД ≥ 110'], correct: 0, explanation: 'Границы I степени — 140–159 / 90–99 мм рт. ст.', trap: 'Спутать с высоко-нормальным давлением.' },
+      { topic: 'grades', stem: 'Для артериальной гипертензии I степени характерен диапазон диастолического давления (в мм рт. ст.):', options: ['80–89', '90–99', '100–109', '110–120'], correct: 1, explanation: 'Нижняя граница I степени по ДАД начинается с 90 и заканчивается на 99 мм рт. ст.', trap: '80–89 относится к нормальному.' },
+      { topic: 'grades', stem: 'Уровнем артериального давления, характерным для артериальной гипертензии II степени, является (в мм рт. ст.):', options: ['170/100', '180/95', '180/90', '160/110'], correct: 0, explanation: 'II степень соответствует САД 160–179 и/или ДАД 100–109 мм рт. ст.', trap: '180/95, 180/90 и 160/110 — это уже III степень.' },
+      { topic: 'grades', stem: 'Артериальное давление 160/90 мм рт. ст. соответствует ____ степени повышения:', options: ['1', '2', '3', '4'], correct: 1, explanation: 'По правилу высшей категории САД 160 = 2 степень.', trap: 'Ориентация на меньший показатель (ДАД 90).' },
+      { topic: 'grades', stem: 'Уровнем артериального давления, характерным для артериальной гипертензии III степени, является (в мм рт. ст.):', options: ['165/95', '170/100', '175/105', '170/115'], correct: 3, explanation: 'III степень выставляется при САД ≥ 180 и/или ДАД ≥ 110 мм рт. ст.', trap: 'Упустить ДАД 115 мм рт. ст.' },
+      { topic: 'grades', stem: 'Пороговым уровнем систолического АД для диагностики изолированной систолической АГ (при ДАД < 90 мм рт. ст.) является (в мм рт. ст.):', options: ['≥ 140', '≥ 150', '≥ 160', '≥ 135'], correct: 0, explanation: 'ИСАГ диагностируется при САД ≥ 140 и ДАД < 90 мм рт. ст.', trap: 'Поиск более высокого порога (150 или 160).' },
+      { topic: 'stages', stem: 'Стадия гипертонической болезни устанавливается на основании оценки:', options: ['поражения органов-мишеней и ассоциированных состояний', 'текущих цифр АД на приёме', 'частоты сердечных сокращений', 'длительности головной боли'], correct: 0, explanation: 'Стадия ГБ отражает глубину структурного повреждения органов.', trap: 'Ставить I стадию по нормализованному давлению.' },
+      { topic: 'stages', stem: 'Выявление повышения АД до 160/100 мм рт. ст., извитости сосудов глазного дна, сужения артериол и признаков ГЛЖ на ЭКГ при нормальных ОАМ, креатинине и электролитах свидетельствует в пользу:', options: ['эссенциальной артериальной гипертензии (ГБ) II стадии', 'случайной артериальной гипертензии', 'высокой вероятности вазоренальной АГ', 'эндокринной симптоматической АГ'], correct: 0, explanation: 'ГЛЖ на ЭКГ и изменения глазного дна — классическое бессимптомное ПОМ (II стадия ГБ).', trap: 'Перепутать II степень с I стадией.' },
+      { topic: 'stages', stem: 'Для второй стадии гипертонической болезни характерно наличие:', options: ['бессимптомного поражения органов-мишеней (ГЛЖ)', 'перенесённого инфаркта миокарда', 'отсутствия каких-либо изменений органов', 'ХБП со СКФ < 30 мл/мин'], correct: 0, explanation: 'II стадия ГБ диагностируется при наличии хотя бы одного бессимптомного ПОМ.', trap: 'Относить ГЛЖ к III стадии.' },
+      { topic: 'stages', stem: 'У пациента с АД 150/90 мм рт. ст., перенесшего коронарное шунтирование, гипертоническая болезнь соответствует ___ стадии:', options: ['I', 'II', 'III', 'IV'], correct: 2, explanation: 'Операции на коронарных артериях и ИБС автоматически устанавливают III стадию ГБ.', trap: 'Оценивать стадию только по цифрам давления.' },
+      { topic: 'stages', stem: 'III стадия гипертонической болезни определяется при наличии:', options: ['установленного сердечно-сосудистого заболевания (ИМ, инсульт, ХСН)', 'изолированной микроальбуминурии 30–300 мг/сут', 'только вольтажных признаков ГЛЖ на ЭКГ', 'высоко-нормального АД'], correct: 0, explanation: 'АКС переводят гипертоническую болезнь в III стадию.', trap: 'Смешивать АКС с доклиническим ПОМ.' },
+      { topic: 'stages', stem: 'Стадия III гипертонической болезни подразумевает наличие хронической болезни почек (ХБП) со СКФ (в мл/мин/1,73 м²):', options: ['60–89', '30–59', '< 30', '> 90'], correct: 2, explanation: 'Снижение рСКФ менее 30 мл/мин/1,73 м² (ХБП 4–5 ст.) соответствует III стадии ГБ.', trap: 'Выбор диапазона 30–59 мл/мин.' },
+      { topic: 'stages', stem: 'Как оценивается уровень альбуминурии/протеинурии при стадировании гипертонической болезни?', options: ['30–300 мг/сут — ПОМ (II стадия), > 300 мг/сут — клиническое заболевание почек (III стадия)', '< 30 мг/сут — II стадия, 30–300 мг/сут — III стадия', 'любая альбуминурия > 10 мг/сут сразу означает III стадию', 'уровень белка в моче не влияет на стадию ГБ'], correct: 0, explanation: 'МАУ 30–300 мг/сут — II стадия, протеинурия > 300 мг/сут — III стадия.', trap: 'Путаница между порогом ПОМ и нефропатии.' },
+      { topic: 'stages', stem: 'У пациента с АГ выявлена СКФ 40,5 мл/мин и микроальбуминурия 250 мг/г. Как формулируется почечная патология?', options: ['ХБП C3b, A2 (II стадия ГБ при отсутствии АКС)', 'ХБП C2, A1 (вариант нормы)', 'ХБП C4, A3 (III стадия ГБ)', 'острый тубулоинтерстициальный нефрит'], correct: 0, explanation: 'СКФ 30–44 = C3b, альбуминурия 30–300 = A2.', trap: 'Ошибочно относить СКФ 40,5 к ХБП C4.' },
+      { topic: 'pom', stem: 'На бессимптомное поражение органов-мишеней у больного с АГ указывает ЭКГ-критерий:', options: ['индекс Соколова-Лайона > 3,5 мВ, RaVL > 1,1 мВ', 'комплекс интима-медиа = 0,8 мм', 'клубочковая фильтрация = 80 мл/мин', 'лодыжечно-плечевой индекс > 0,9'], correct: 0, explanation: 'Превышение вольтажных критериев доказывает гипертрофию миокарда ЛЖ.', trap: 'Выбирать нормальные показатели.' },
+      { topic: 'pom', stem: 'На ЭКГ гипертрофия левого желудочка при АГ проявляется также следующим вольтажным признаком:', options: ['RV5, V6 > RV4', 'PQ > 0,20 с', 'депрессия сегмента ST только в aVR', 'отсутствие зубца P'], correct: 0, explanation: 'Амплитуда зубца R в V5–V6 становится выше, чем в V4.', trap: 'Путать ГЛЖ с АВ-блокадой.' },
+      { topic: 'pom', stem: 'Главным ультразвуковым (ЭхоКГ) показателем гипертрофии левого желудочка является:', options: ['индекс массы миокарда левого желудочка', 'диаметр правого предсердия', 'градиент на клапане лёгочной артерии', 'толщина листка перикарда'], correct: 0, explanation: 'Расчёт ИММЛЖ — наиболее точный метод подтверждения ГЛЖ.', trap: 'Ограничиваться только ЭКГ.' },
+      { topic: 'pom', stem: 'Обследование пациента 40 лет с АГ 1 степени целесообразно начать с:', options: ['УЗИ почек и сердца (ЭхоКГ)', 'экскреторной урографии', 'ангиографии почечных артерий', 'анализа мочи по Зимницкому'], correct: 0, explanation: 'В 40 лет важно исключить патологию почек и оценить ГЛЖ.', trap: 'Начинать со сложных инвазивных процедур.' },
+      { topic: 'pom', stem: 'Для оценки раннего поражения почек как органа-мишени при АГ необходимо определить в моче уровень:', options: ['микроальбуминурии (альбумина)', 'лейкоцитурии', 'глюкозы', 'ацетона'], correct: 0, explanation: 'Гипертоническое ПОМ раньше всего проявляется МАУ (30–300 мг/сут).', trap: 'Выбор лейкоцитурии.' },
+      { topic: 'pom', stem: 'Наличие кровоизлияний, экссудатов или отёка соска зрительного нерва у пациентов с АГ указывает на:', options: ['бессимптомное поражение органов-мишеней (гипертоническую ретинопатию)', 'острый коронарный синдром', 'острый инфаркт миокарда', 'хроническую сердечную недостаточность'], correct: 0, explanation: 'Офтальмоскопия выявляет ретинопатию и переводит ГБ во II–III стадию.', trap: 'Игнорировать осмотр глазного дна.' },
+      { topic: 'pom', stem: 'Дополнительным инструментальным методом обследования больных АГ для выявления сосудистого ПОМ является:', options: ['УЗИ сонных артерий', 'рентгенография придаточных пазух носа', 'спирометрия с сальбутамолом', 'колоноскопия'], correct: 0, explanation: 'Дуплексное сканирование сонных артерий выявляет утолщение КИМ и бляшки.', trap: 'Не учитывать сонные артерии.' },
+      { topic: 'pom', stem: 'К физикальным признакам поражения органов-мишеней у пожилого пациента с АГ относят:', options: ['высокое пульсовое давление', 'низкое пульсовое давление', 'усиление везикулярного дыхания', 'ослабление II тона над аортой'], correct: 0, explanation: 'Пульсовое давление ≥ 60 мм рт. ст. — маркер жёсткости артерий.', trap: 'Ослабление II тона вместо акцента.' },
+      { topic: 'pom', stem: 'Лодыжечно-плечевой индекс (ЛПИ) при обследовании пациента с АГ определяется при:', options: ['подозрении на периферический атеросклероз', 'подозрении на феохромоцитому', 'диагностике гипертрофии правого желудочка', 'исключении подагры'], correct: 0, explanation: 'Снижение ЛПИ < 0,9 указывает на стенозирующее поражение артерий нижних конечностей.', trap: 'Считать ЛПИ > 0,9 патологией.' },
+      { topic: 'pom', stem: 'В рамках диспансерного наблюдения пациентов с АГ оценивают факторы риска и ПОМ не реже чем:', options: ['1 раз в год', '1 раз в 3 года', '1 раз в 5 лет', '1 раз в месяц'], correct: 0, explanation: 'Ежегодный скрининг ЭКГ, МАУ, липидов и факторов риска обязателен.', trap: 'Раз в 3 года как у здоровых.' },
+      { topic: 'score', stem: 'Для определения сердечно-сосудистого риска при первичной профилактике согласно рекомендациям РКО используется индекс:', options: ['SCORE', 'CHA2DS2-VASc', 'GRACE', 'HAS-BLED'], correct: 0, explanation: 'Шкала SCORE оценивает суммарный риск первичной сердечно-сосудистой смертности.', trap: 'Выбор шкал для ФП или ОКС.' },
+      { topic: 'score', stem: 'По шкале SCORE рассчитывают риск развития __________ в ближайшие 10 лет:', options: ['фатальных сердечно-сосудистых осложнений', 'хронической сердечной недостаточности', 'нефатального инсульта', 'нефатального инфаркта миокарда'], correct: 0, explanation: 'Классическая таблица SCORE оценивает вероятность именно летального исхода.', trap: 'Выбирать нефатальный инфаркт или инсульт.' },
+      { topic: 'score', stem: 'В таблице SCORE для оценки сердечно-сосудистого риска отсутствует показатель:', options: ['глюкозы крови', 'возраста', 'систолического АД', 'общего холестерина'], correct: 0, explanation: 'SCORE учитывает 5 параметров: пол, возраст, курение, САД и общий холестерин.', trap: 'Считать глюкозу строкой таблицы SCORE.' },
+      { topic: 'score', stem: 'Для определения показаний к назначению статинов у больного со стабильной стенокардией или СД использование шкалы SCORE:', options: ['невозможно (риск уже высокий / очень высокий)', 'обязательно каждые 6 месяцев', 'применяется только при АД выше 160/100', 'проводится после нагрузочной пробы'], correct: 0, explanation: 'При ИБС, ХБП 3–5 ст. или СД риск априори высокий/очень высокий.', trap: 'Пытаться рассчитывать SCORE при ИБС.' },
+      { topic: 'score', stem: 'Абсолютный суммарный сердечно-сосудистый риск по шкале SCORE определяют у граждан в возрасте до (в годах):', options: ['65', '55', '45', '35'], correct: 0, explanation: 'Таблица SCORE валидирована для лиц 40–65 лет.', trap: 'Путать границу таблицы (65) с мужским порогом (55).' },
+      { topic: 'score', stem: 'Наличие гипертрофии левого желудочка по данным ЭхоКГ у пациента с АГ I степени переводит его в группу:', options: ['высокого сердечно-сосудистого риска (II стадия ГБ)', 'низкого риска без необходимости лечения', 'умеренного риска с наблюдением раз в 3 года', 'отсутствия поражения органов-мишеней'], correct: 0, explanation: 'ГЛЖ автоматически переводит пациента в категорию высокого риска.', trap: 'Смотреть только на цифры давления.' },
+      { topic: 'score', stem: 'Немодифицируемым фактором риска сердечно-сосудистых заболеваний у пациентов с АГ является:', options: ['возраст', 'сахарный диабет', 'курение', 'ожирение'], correct: 0, explanation: 'Возраст, пол и наследственность невозможно изменить.', trap: 'Принимать СД за немодифицируемый фактор.' },
+      { topic: 'score', stem: 'Одним из факторов сердечно-сосудистого риска у мужчин с АГ является возраст ____ лет и старше:', options: ['55', '45', '50', '60'], correct: 0, explanation: 'Для мужчин порог — 55 лет и старше, для женщин — 65 лет и старше.', trap: 'Путать мужской порог с женским.' },
+      { topic: 'score', stem: 'Целевые значения уровня ХС-ЛПНП для пациентов с высоким сердечно-сосудистым риском по шкале SCORE составляют менее (в ммоль/л):', options: ['1,8', '2,5', '3,0', '2,0'], correct: 0, explanation: 'При высоком риске ХС-ЛПНП снижают менее 1,8 ммоль/л.', trap: 'Ориентироваться на 2,5–3,0 ммоль/л.' }
+    ];
+
+    const LETTERS = ['А', 'Б', 'В', 'Г'];
+    const TOTAL_QUESTIONS = QUESTIONS.length;
+    let appState = { answers: {}, currentIndex: 0, filter: 'all', view: 'trainer', studentName: '', reportSent: false, startedAt: Date.now(), lastUpdatedAt: null };
+
+    function getFilteredIndices() {
+      const indices = [];
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const q = QUESTIONS[i], ans = appState.answers[i], isAnswered = typeof ans === 'number', isWrong = isAnswered && ans !== q.correct;
+        if (appState.filter === 'all') indices.push(i);
+        else if (appState.filter === 'unanswered' && !isAnswered) indices.push(i);
+        else if (appState.filter === 'errors' && isWrong) indices.push(i);
+        else if (q.topic === appState.filter) indices.push(i);
+      }
+      return indices;
+    }
+
+    function computeStats() {
+      let answered = 0, correct = 0, wrong = 0;
+      const byTopic = {};
+      Object.keys(TOPIC_META).forEach(k => byTopic[k] = { total: 0, answered: 0, correct: 0, wrong: 0 });
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const q = QUESTIONS[i];
+        byTopic[q.topic].total += 1;
+        const ans = appState.answers[i];
+        if (typeof ans === 'number') {
+          answered += 1; byTopic[q.topic].answered += 1;
+          if (ans === q.correct) { correct += 1; byTopic[q.topic].correct += 1; }
+          else { wrong += 1; byTopic[q.topic].wrong += 1; }
+        }
+      }
+      return {
+        answered, correct, wrong, unanswered: TOTAL_QUESTIONS - answered,
+        percentTotal: Math.round((correct / TOTAL_QUESTIONS) * 100),
+        percentAnswered: answered > 0 ? Math.round((correct / answered) * 100) : 0,
+        progressPercent: Math.round((answered / TOTAL_QUESTIONS) * 100),
+        byTopic
+      };
+    }
+
+    function formatElapsed() {
+      const totalSec = Math.max(0, Math.floor((Date.now() - (appState.startedAt || Date.now())) / 1000));
+      const m = Math.floor(totalSec / 60), s = totalSec % 60;
+      return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+    }
+
+    function persistState() {
+      appState.lastUpdatedAt = new Date().toISOString();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function sendReportToSheet() {
+      const name = appState.studentName.trim();
+      const statusEl = document.getElementById('submit-status');
+      const btn = document.getElementById('btn-send-report');
+      if (!name || name.length < 2) {
+        if (statusEl) { statusEl.style.color = 'var(--error)'; statusEl.textContent = 'Сначала укажите фамилию и имя в поле слева (на вкладке «Тренажёр»)!'; }
+        return;
+      }
+      const stats = computeStats();
+      const payload = { studentName: name, dayTitle: DAY_TITLE, solved: stats.answered + ' / ' + TOTAL_QUESTIONS, correct: stats.correct, wrong: stats.wrong, accuracy: stats.percentTotal + '%', elapsed: formatElapsed() };
+      if (btn) { btn.disabled = true; btn.textContent = 'Отправка...'; }
+      fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(() => {
+          appState.reportSent = true; persistState();
+          if (btn) { btn.disabled = true; btn.textContent = '✓ Отчёт отправлен!'; }
+          if (statusEl) { statusEl.style.color = 'var(--positive)'; statusEl.textContent = 'Отчёт успешно передан в таблицу! Можете на всякий случай сделать скриншот этой карточки.'; }
+        })
+        .catch(() => {
+          if (btn) { btn.disabled = false; btn.textContent = 'Повторить отправку'; }
+          if (statusEl) { statusEl.style.color = 'var(--error)'; statusEl.textContent = 'Не удалось отправить. Проверьте интернет или сделайте скриншот карточки.'; }
+        });
+    }
+
+    function setView(v) { appState.view = v; renderAll(); persistState(); }
+    function setFilter(f) { appState.filter = f; const fl = getFilteredIndices(); if (fl.length && !fl.includes(appState.currentIndex)) appState.currentIndex = fl[0]; renderAll(); persistState(); }
+    function jumpToQuestion(i) { if (i < 0 || i >= TOTAL_QUESTIONS) return; appState.currentIndex = i; appState.view = 'trainer'; if (!getFilteredIndices().includes(i)) appState.filter = 'all'; renderAll(); persistState(); }
+    function selectAnswer(o) { if (typeof appState.answers[appState.currentIndex] === 'number') return; appState.answers[appState.currentIndex] = o; renderAll(); persistState(); }
+    function prevQuestion() { const fl = getFilteredIndices(), p = fl.indexOf(appState.currentIndex); if (p > 0) { appState.currentIndex = fl[p - 1]; renderAll(); persistState(); } }
+    function nextQuestion() { const fl = getFilteredIndices(), p = fl.indexOf(appState.currentIndex); if (p !== -1 && p < fl.length - 1) { appState.currentIndex = fl[p + 1]; renderAll(); persistState(); } else setView('report'); }
+    function updateStudentName(val) { appState.studentName = String(val || '').slice(0, 60); renderReportStamp(); persistState(); }
+    function practiceErrors() { appState.filter = 'errors'; appState.view = 'trainer'; const fl = getFilteredIndices(); appState.currentIndex = fl.length ? fl[0] : 0; if (!fl.length) appState.filter = 'all'; renderAll(); persistState(); }
+
+    function handleResetClick(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true'; btn.classList.add('btn-danger-armed'); btn.textContent = 'Нажмите ещё раз для сброса';
+        setTimeout(() => { if (btn.dataset.armed === 'true') { btn.dataset.armed = 'false'; btn.classList.remove('btn-danger-armed'); btn.textContent = btn.id === 'btn-reset-report' ? 'Сбросить и пройти заново' : 'Сбросить прогресс'; } }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false'; btn.classList.remove('btn-danger-armed');
+      btn.textContent = btn.id === 'btn-reset-report' ? 'Сбросить и пройти заново' : 'Сбросить прогресс';
+      appState = { answers: {}, currentIndex: 0, filter: 'all', view: 'trainer', studentName: appState.studentName, reportSent: false, startedAt: Date.now(), lastUpdatedAt: null };
+      renderAll(); persistState();
+    }
+
+    function exportReportTxt() {
+      const stats = computeStats();
+      const lines = ['ОТЧЁТ МЕДАККРЕД — НЕДЕЛЯ 1, ДЕНЬ 1 (ВТОРНИК)', 'Участник: ' + (appState.studentName.trim() || '—'), 'Решено верно: ' + stats.correct + ' / ' + TOTAL_QUESTIONS + ' (' + stats.percentTotal + '%)', 'Ошибок: ' + stats.wrong];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'medakred_day1_report.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    function formatNowRu() {
+      const d = new Date(), p = n => n < 10 ? '0' + n : n;
+      return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+
+    function renderReportStamp() {
+      const s = document.getElementById('report-student-display'), dt = document.getElementById('report-datetime-display');
+      if (s) s.textContent = appState.studentName.trim() ? 'Участник: ' + appState.studentName.trim() : 'Участник: студент МЕДАККРЕД';
+      if (dt) dt.textContent = 'Сформировано: ' + formatNowRu();
+    }
+
+    function renderAll() {
+      const stats = computeStats(), filtered = getFilteredIndices();
+      ['trainer', 'reference', 'report'].forEach(v => {
+        const b = document.getElementById('tab-' + v), p = document.getElementById('view-' + v), a = appState.view === v;
+        if (b) { b.classList.toggle('btn-active', a); b.setAttribute('aria-pressed', a ? 'true' : 'false'); }
+        if (p) p.hidden = !a;
+      });
+      document.getElementById('progress-text').textContent = 'Отвечено ' + stats.answered + ' из ' + TOTAL_QUESTIONS + ' (' + stats.progressPercent + '%)';
+      document.getElementById('filter-summary').textContent = 'Показано: ' + filtered.length + ' вопр.';
+      document.getElementById('progress-fill').style.width = stats.progressPercent + '%';
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        const f = c.dataset.filter; c.setAttribute('aria-pressed', f === appState.filter ? 'true' : 'false');
+        if (f === 'errors') c.textContent = 'Ошибки (' + stats.wrong + ')';
+        if (f === 'unanswered') c.textContent = 'Нерешённые (' + stats.unanswered + ')';
+      });
+      const empty = document.getElementById('empty-filter-state'), content = document.getElementById('question-content');
+      if (!filtered.length) { empty.hidden = false; content.hidden = true; }
+      else {
+        empty.hidden = true; content.hidden = false;
+        if (!filtered.includes(appState.currentIndex)) appState.currentIndex = filtered[0];
+        const idx = appState.currentIndex, q = QUESTIONS[idx], ua = appState.answers[idx], ia = typeof ua === 'number', ic = ia && ua === q.correct;
+        document.getElementById('q-number-badge').textContent = 'Вопрос ' + (idx + 1) + ' из ' + TOTAL_QUESTIONS;
+        document.getElementById('q-topic-tag').textContent = TOPIC_META[q.topic].label;
+        const st = document.getElementById('q-status-tag');
+        st.dataset.state = !ia ? 'pending' : (ic ? 'correct' : 'wrong');
+        st.textContent = !ia ? 'Ожидает ответа' : (ic ? 'Верно' : 'Ошибка');
+        document.getElementById('q-stem').textContent = q.stem;
+        const ol = document.getElementById('options-list'); ol.innerHTML = '';
+        q.options.forEach((opt, oi) => {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn'; btn.disabled = ia;
+          if (ia) btn.dataset.verdict = oi === q.correct ? 'correct' : (oi === ua ? 'wrong' : '');
+          btn.onclick = () => selectAnswer(oi);
+          btn.innerHTML = '<span class="option-letter">' + LETTERS[oi] + '</span><span class="option-text"></span><span class="option-marker">' + (ia && oi === q.correct ? 'Верно' : (ia && oi === ua && !ic ? 'Ваш выбор' : '')) + '</span>';
+          btn.querySelector('.option-text').textContent = opt;
+          ol.appendChild(btn);
+        });
+        const eb = document.getElementById('explanation-box');
+        if (ia) {
+          eb.hidden = false; eb.dataset.verdict = ic ? 'correct' : 'wrong';
+          const vt = document.getElementById('verdict-title'); vt.dataset.verdict = ic ? 'correct' : 'wrong';
+          vt.textContent = ic ? 'Верно! Ответ: ' + LETTERS[q.correct] + ' — ' + q.options[q.correct] : 'Ошибка. Правильный ответ: ' + LETTERS[q.correct] + ' — ' + q.options[q.correct];
+          document.getElementById('expl-text').textContent = q.explanation;
+          document.getElementById('trap-text').textContent = q.trap;
+        } else eb.hidden = true;
+        const pos = filtered.indexOf(idx);
+        document.getElementById('btn-prev').disabled = pos <= 0;
+        document.getElementById('btn-next').textContent = pos === filtered.length - 1 ? 'Перейти к отчёту →' : 'Следующий →';
+      }
+      document.getElementById('stat-answered').textContent = stats.answered + '/' + TOTAL_QUESTIONS;
+      document.getElementById('stat-correct').textContent = stats.correct;
+      document.getElementById('stat-wrong').textContent = stats.wrong;
+      const ni = document.getElementById('student-name'); if (ni && ni.value !== appState.studentName) ni.value = appState.studentName;
+      const mg = document.getElementById('q-map-grid'); mg.innerHTML = '';
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'q-map-btn'; b.textContent = i + 1;
+        b.dataset.status = typeof appState.answers[i] === 'number' ? (appState.answers[i] === QUESTIONS[i].correct ? 'correct' : 'wrong') : 'empty';
+        if (i === appState.currentIndex && appState.view === 'trainer') b.setAttribute('aria-current', 'true');
+        if (!filtered.includes(i)) b.classList.add('is-dimmed');
+        b.onclick = () => jumpToQuestion(i); mg.appendChild(b);
+      }
+      renderReportStamp();
+      document.getElementById('rep-correct-of-46').textContent = stats.correct + ' / ' + TOTAL_QUESTIONS;
+      document.getElementById('rep-answered-sub').textContent = 'Отвечено: ' + stats.answered + ' из ' + TOTAL_QUESTIONS;
+      document.getElementById('rep-percent').textContent = stats.percentTotal + '%';
+      document.getElementById('rep-accuracy-sub').textContent = 'Точность среди решённых: ' + stats.percentAnswered + '%';
+      document.getElementById('rep-errors-count').textContent = stats.wrong;
+      const tl = document.getElementById('topic-breakdown-list'); tl.innerHTML = '';
+      Object.keys(TOPIC_META).forEach(k => {
+        const t = stats.byTopic[k], pct = t.total ? Math.round((t.correct / t.total) * 100) : 0;
+        const r = document.createElement('div'); r.className = 'topic-row';
+        r.innerHTML = '<span style="font-weight:600">' + TOPIC_META[k].label + '</span><div class="topic-bar-track"><div class="topic-bar-fill" style="width:' + pct + '%"></div></div><span class="topic-score-text">' + t.correct + '/' + t.total + ' (' + pct + '%)</span>';
+        tl.appendChild(r);
+      });
+      const bpe = document.getElementById('btn-practice-errors'); bpe.hidden = stats.wrong === 0; bpe.textContent = 'Проработать ошибки (' + stats.wrong + ')';
+      const ec = document.getElementById('report-errors-container'); ec.innerHTML = '';
+      if (!stats.answered) ec.innerHTML = '<p class="inline-notice">Пока нет решённых вопросов.</p>';
+      else if (!stats.wrong && !stats.unanswered) ec.innerHTML = '<div class="success-banner">Отличный результат! Все 46 тестов решены без ошибок.</div>';
+      else if (!stats.wrong) ec.innerHTML = '<div class="success-banner">Ошибок нет (' + stats.correct + ' из ' + stats.answered + ' верно).</div>';
+      else {
+        const list = document.createElement('div'); list.className = 'error-list';
+        for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+          const a = appState.answers[i], q = QUESTIONS[i];
+          if (typeof a === 'number' && a !== q.correct) {
+            const it = document.createElement('div'); it.className = 'error-item';
+            it.innerHTML = '<div class="error-item-head"><span class="q-number-badge">Вопрос ' + (i + 1) + '</span></div><p style="margin:0;font-weight:700">' + q.stem + '</p><div class="error-answers"><div class="ans-wrong">Ваш ответ: ' + q.options[a] + '</div><div class="ans-right">Верный ответ: ' + q.options[q.correct] + '</div><div>Разбор: ' + q.explanation + '</div></div>';
+            list.appendChild(it);
+          }
+        }
+        ec.appendChild(list);
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (appState.view !== 'trainer' || ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (['1', '2', '3', '4'].includes(e.key)) selectAnswer(Number(e.key) - 1);
+      else if (e.key === 'ArrowRight') nextQuestion();
+      else if (e.key === 'ArrowLeft') prevQuestion();
+    });
+
+    (function init() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) { const s = JSON.parse(raw); if (s && typeof s === 'object') appState = Object.assign(appState, s); }
+      } catch (e) {}
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
