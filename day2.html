@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МЕДАККРЕД · Неделя 1, День 2 — Диагностика АГ и вторичные АГ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fffbeb;
+      --surface-container-low: #ffffff;
+      --surface-container: #fef3c7;
+      --surface-container-high: #fde68a;
+      --on-surface: #1c1917;
+      --on-surface-variant: #57534e;
+      --outline: #78350f;
+      --outline-variant: #e7dec2;
+      --primary: #f2b705;
+      --primary-hover: #eab308;
+      --primary-ledge: #b45309;
+      --on-primary: #1c1917;
+      --primary-container: #fef08a;
+      --secondary: #1f4e5f;
+      --tertiary: #92400e;
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --positive-border: #86efac;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --on-error: #ffffff;
+      --focus: #92400e;
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --section-rule: 2px solid var(--on-surface);
+      --gold-bar: 6px solid var(--primary);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 6px rgba(120, 53, 15, 0.06), 0 10px 24px rgba(120, 53, 15, 0.05);
+      --button-ground: 0 3px 0 var(--primary-ledge);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --badge-radius: 0.25rem;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+      --display-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-2xl: 4rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .dossier-header { border-top: var(--gold-bar); padding-top: var(--space-md); }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .dossier-pill {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .page-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+    }
+    .page-standfirst {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+      padding: var(--space-lg);
+    }
+    .card-warm {
+      background: var(--surface-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .field-label { font-weight: 700; }
+    .field-hint { font-size: 0.875rem; color: var(--on-surface-variant); margin: 0; }
+    .text-input {
+      width: 100%;
+      min-height: 50px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .text-input:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--primary-container); }
+    .text-input.is-error { border-color: var(--error); background: var(--error-bg); }
+    .field-error { font-size: 0.875rem; font-weight: 700; color: var(--error); min-height: 1.25em; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 800;
+      font-size: var(--body-size);
+      border-radius: var(--rounded);
+      border: none;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--button-ground); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container); }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 700;
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .btn-danger-outline[data-armed="true"] { background: var(--error); color: var(--on-error); border-color: var(--error); }
+    .btn-full { width: 100%; }
+
+    .topic-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+    .topic-item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    .screen { display: none; }
+    .screen.is-active { display: grid; gap: var(--space-lg); animation: fadeSlide var(--dur-short) var(--ease-out); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hud-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: var(--card-shadow);
+    }
+    .hud-top-row, .hud-bottom-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .student-chip {
+      background: var(--surface-container);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+    }
+    .hud-stats { display: flex; flex-wrap: wrap; gap: var(--space-sm); font-family: var(--font-label); font-size: 0.8125rem; font-weight: 600; }
+    .stat-pill { padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded); background: var(--background); border: 1px solid var(--outline-variant); }
+    .stat-pill.is-ok { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+    .stat-pill.is-err { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+    .progress-track { width: 100%; height: 10px; background: var(--surface-container); border-radius: var(--rounded-full); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--primary); border-radius: var(--rounded-full); transition: width var(--dur-short) var(--ease-out); }
+    .q-counter { font-family: var(--font-label); font-weight: 700; font-size: 0.875rem; }
+
+    .question-card { display: grid; gap: var(--space-md); }
+    .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-sm); }
+    .q-topic-tag { font-family: var(--font-label); font-weight: 600; font-size: var(--label-size); color: var(--secondary); text-transform: uppercase; letter-spacing: var(--label-tracking); }
+    .q-num-badge { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); background: var(--primary); color: var(--on-primary); padding: var(--space-xs) var(--space-sm); border-radius: var(--badge-radius); }
+    .q-stem { font-weight: 700; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.45; margin: 0; }
+
+    .options-list { display: grid; gap: var(--space-sm); }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: var(--body-size);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .option-btn:hover:not(:disabled) { background: var(--background); box-shadow: 0 0 0 2px var(--primary); }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+    }
+    .option-btn.is-correct { background: var(--positive-bg); border-color: var(--positive); }
+    .option-btn.is-correct .option-letter { background: var(--positive); color: #fff; }
+    .option-btn.is-wrong { background: var(--error-bg); border-color: var(--error); }
+    .option-btn.is-wrong .option-letter { background: var(--error); color: #fff; }
+    .option-btn.is-dimmed { opacity: 0.6; }
+
+    .explanation-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 5px solid var(--positive);
+      background: var(--positive-bg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .explanation-box.is-wrong {
+      border-left-color: var(--error);
+      background: var(--background);
+      border-top: 1px solid var(--error-border);
+      border-right: 1px solid var(--error-border);
+      border-bottom: 1px solid var(--error-border);
+    }
+    .explanation-status { font-weight: 800; }
+    .explanation-status.is-ok { color: var(--positive); }
+    .explanation-status.is-err { color: var(--error); }
+    .explanation-text { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+    .trap-box { background: var(--surface-container); border-left: 4px solid var(--warning); padding: var(--space-sm) var(--space-md); border-radius: var(--badge-radius); font-size: 0.875rem; }
+    .trap-label { font-weight: 800; color: var(--tertiary); }
+
+    .q-actions { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); padding-top: var(--space-xs); }
+    .q-map-details { background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded-lg); padding: var(--space-md); }
+    .q-map-summary { font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+    .q-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: var(--space-sm); padding-top: var(--space-md); }
+    .q-map-item { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-label); font-weight: 700; font-size: 0.8125rem; border-radius: var(--rounded); border: 1px solid var(--outline-variant); background: var(--background); cursor: pointer; }
+    .q-map-item.is-current { box-shadow: 0 0 0 3px var(--primary); border-color: var(--on-surface); }
+    .q-map-item.is-ok { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+    .q-map-item.is-err { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+
+    .result-certificate {
+      background: var(--surface-container-low);
+      border: 2px solid var(--on-surface);
+      border-top: 8px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cert-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-sm); }
+    .cert-title { font-family: var(--font-headline); font-weight: 700; font-size: var(--headline-size); margin: 0; }
+    .cert-student-banner { background: var(--surface-container); border-left: 6px solid var(--primary); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-xs); }
+    .cert-student-kicker { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--tertiary); }
+    .cert-student-name { font-family: var(--font-headline); font-weight: 700; font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem); }
+    .cert-date-row { font-family: var(--font-label); font-weight: 600; font-size: 0.875rem; padding-top: var(--space-xs); border-top: 1px dashed var(--outline); }
+
+    .result-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--space-sm); }
+    .kpi-tile { background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: var(--space-md) var(--space-sm); display: grid; gap: var(--space-xs); }
+    .kpi-tile.is-ok { background: var(--positive-bg); border-color: var(--positive-border); }
+    .kpi-tile.is-err { background: var(--error-bg); border-color: var(--error-border); }
+    .kpi-label { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; color: var(--on-surface-variant); }
+    .kpi-value { font-family: var(--font-headline); font-weight: 700; font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem); line-height: 1.1; }
+    .kpi-tile.is-ok .kpi-value { color: var(--positive); }
+    .kpi-tile.is-err .kpi-value { color: var(--error); }
+    .kpi-sub { font-size: 0.8125rem; font-weight: 600; color: var(--on-surface-variant); }
+
+    .verdict-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .verdict-badge { padding: var(--space-xs) var(--space-md); border-radius: var(--rounded-full); font-weight: 800; font-size: 0.875rem; }
+    .verdict-badge.is-pass { background: var(--positive-bg); color: var(--positive); }
+    .verdict-badge.is-warn { background: var(--surface-container); color: var(--tertiary); }
+    .screenshot-hint { font-size: 0.8125rem; font-weight: 600; color: var(--on-surface-variant); }
+
+    .result-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-sm); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .filter-btn { min-height: 44px; padding: var(--space-xs) var(--space-md); border-radius: var(--rounded-full); border: 1px solid var(--outline-variant); background: var(--surface-container-low); font-weight: 700; font-size: 0.875rem; cursor: pointer; }
+    .filter-btn.is-active { background: var(--primary); color: var(--on-primary); border-color: var(--on-surface); }
+    .review-list { display: grid; gap: var(--space-md); }
+    .review-item { background: var(--surface-container-low); border: var(--card-border); border-left: 5px solid var(--outline-variant); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-xs); }
+    .review-item.is-ok { border-left-color: var(--positive); }
+    .review-item.is-err { border-left-color: var(--error); }
+    .review-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+    .review-q-text { font-weight: 700; margin: var(--space-xs) 0; }
+    .review-ans { font-size: 0.875rem; line-height: 1.45; margin: 0; }
+
+    .footer-note { font-size: 0.8125rem; color: var(--on-surface-variant); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md); margin-top: var(--space-sm); }
+    @media (max-width: 640px) {
+      .q-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">МЕДАККРЕД · МЕДиЯ</span>
+          <span class="dossier-meta">Неделя 1 · День 2 (Среда)</span>
+        </div>
+        <span class="dossier-meta">6 курс · 46 тестов</span>
+      </div>
+      <h1 class="page-title">Артериальная гипертензия: диагностика и вторичные АГ</h1>
+      <p class="page-standfirst">Интерактивный тренажёр по базе аккредитации «Лечебное дело»: обследование, функция почек, шкала SCORE, диспансерное наблюдение и симптоматические АГ</p>
+    </header>
+
+    <main>
+      <section id="screen-start" class="screen is-active">
+        <div class="card">
+          <div class="field-group">
+            <label for="student-name-input" class="field-label">Фамилия и имя студента</label>
+            <p class="field-hint">Укажите данные перед началом — они крупно отобразятся на финальном экране с датой для скриншота по системе «3 жизней».</p>
+            <input type="text" id="student-name-input" class="text-input" placeholder="Например: Соколова Анна" autocomplete="name" maxlength="80">
+            <div id="student-name-error" class="field-error" role="alert"></div>
+          </div>
+
+          <div id="resume-banner" class="card-warm" style="display: none; margin-top: var(--space-md);">
+            <p style="margin: 0 0 var(--space-sm); font-weight: 700;">Найдена сохранённая попытка: <span id="resume-summary"></span></p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" onclick="resumeSavedQuiz()">Продолжить попытку</button>
+              <button type="button" class="btn btn-secondary" onclick="startFreshQuiz()">Начать заново с 1-го вопроса</button>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary btn-full" onclick="handleStartSubmit()">Начать тренажёр (46 вопросов)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-family: var(--font-headline); font-size: var(--headline-size); margin: 0 0 var(--space-sm);">Что внутри дня</h2>
+          <ul class="topic-list">
+            <li class="topic-item"><span class="index-num">01</span><span><strong>Обследование и ПОМ:</strong> диагностический минимум при АГ, ЭКГ-критерии ГЛЖ, глазное дно, УЗИ сонных артерий, ЛПИ, нагрузочный ЭКГ-тест.</span></li>
+            <li class="topic-item"><span class="index-num">02</span><span><strong>Функция почек и ХБП:</strong> с чего начать обследование пациента 40 лет, микроальбуминурия, альбумин/креатинин, стадии ХБП по СКФ.</span></li>
+            <li class="topic-item"><span class="index-num">03</span><span><strong>SCORE и диспансерное наблюдение:</strong> стратификация риска, частота визитов при ГБ I–III ст. и коморбидности, учёт у кардиолога.</span></li>
+            <li class="topic-item"><span class="index-num">04</span><span><strong>Сосудистые АГ:</strong> реноваскулярная АГ, абдоминальный шум, стеноз почечных артерий и иАПФ, болезнь Такаясу, коарктация аорты.</span></li>
+            <li class="topic-item"><span class="index-num">05</span><span><strong>Эндокринные АГ:</strong> феохромоцитома (метанефрины, ВМК, МЭН 2б), синдром Конна (альдостерон, низкий ренин, спиронолактон), тиреотоксикоз.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="screen-quiz" class="screen">
+        <div class="hud-card">
+          <div class="hud-top-row">
+            <span class="student-chip" id="hud-student-name">Студент</span>
+            <div class="hud-stats">
+              <span class="stat-pill" id="hud-timer">00:00</span>
+              <span class="stat-pill is-ok" id="hud-correct">✓ 0</span>
+              <span class="stat-pill is-err" id="hud-wrong">✕ 0</span>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="hud-progress-fill"></div></div>
+          <div class="hud-bottom-row">
+            <span class="q-counter" id="hud-counter">Вопрос 1 из 46 · Решено 0</span>
+            <button type="button" id="btn-finish-early" class="btn-danger-outline" onclick="finishQuizEarly(this)">Завершить и подвести итог</button>
+          </div>
+        </div>
+
+        <article class="card question-card">
+          <div class="q-header">
+            <span class="q-topic-tag" id="q-topic">Раздел</span>
+            <span class="q-num-badge" id="q-badge">Вопрос 1 / 46</span>
+          </div>
+          <h2 class="q-stem" id="q-stem">Текст вопроса</h2>
+          <div class="options-list" id="options-list"></div>
+          <div id="explanation-slot"></div>
+          <div class="q-actions">
+            <button type="button" id="btn-prev" class="btn btn-secondary" onclick="goPrevQuestion()">← Назад</button>
+            <button type="button" id="btn-next" class="btn btn-primary" onclick="goNextQuestion()">Следующий вопрос →</button>
+          </div>
+        </article>
+
+        <details class="q-map-details">
+          <summary class="q-map-summary">
+            <span>Карта вопросов (1–46)</span>
+            <span id="q-map-summary-meta" class="dossier-meta">0 / 46</span>
+          </summary>
+          <div class="q-map-grid" id="q-map-grid"></div>
+        </details>
+      </section>
+
+      <section id="screen-results" class="screen">
+        <div class="result-certificate">
+          <div class="cert-header">
+            <span class="dossier-pill">МЕДАККРЕД · МЕДиЯ</span>
+            <span class="dossier-meta">Неделя 1 · День 2 (Среда)</span>
+          </div>
+          <h2 class="cert-title" id="cert-mode-title">Итог дня: Диагностика АГ и вторичные АГ</h2>
+          <div class="cert-student-banner">
+            <span class="cert-student-kicker">Студент (табло участника)</span>
+            <div class="cert-student-name" id="cert-student-name">—</div>
+            <div class="cert-date-row">Дата и время прохождения: <strong id="cert-date">—</strong></div>
+          </div>
+          <div class="result-kpis">
+            <div class="kpi-tile"><span class="kpi-label">Решено</span><span class="kpi-value" id="kpi-solved">0 / 46</span><span class="kpi-sub" id="kpi-solved-sub">из 46 вопросов</span></div>
+            <div class="kpi-tile is-ok"><span class="kpi-label">Правильно</span><span class="kpi-value" id="kpi-correct">0</span><span class="kpi-sub" id="kpi-accuracy">0%</span></div>
+            <div class="kpi-tile is-err" id="kpi-errors-tile"><span class="kpi-label">Ошибки</span><span class="kpi-value" id="kpi-wrong">0</span><span class="kpi-sub" id="kpi-errors-sub">требуют разбора</span></div>
+            <div class="kpi-tile"><span class="kpi-label">Время</span><span class="kpi-value" id="kpi-time">00:00</span><span class="kpi-sub">затрачено</span></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="cert-progress-fill"></div></div>
+          <div class="verdict-row">
+            <span class="verdict-badge" id="cert-verdict">—</span>
+            <span class="screenshot-hint">Сделайте скриншот этой карточки для отчёта «3 жизней»</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="result-actions">
+            <button type="button" id="btn-retry-errors" class="btn btn-primary" onclick="startErrorsDrill()">Отработать ошибки</button>
+            <button type="button" id="btn-restart-all" class="btn btn-secondary" onclick="confirmFullRestart(this)">Пройти тест заново</button>
+            <button type="button" class="btn btn-secondary" onclick="downloadResultText()">Скачать итог (.txt)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 style="font-family: var(--font-headline); font-size: var(--headline-size); margin: 0;">Разбор ответов</h3>
+            <div class="filter-row">
+              <button type="button" class="filter-btn is-active" data-filter="all" onclick="setReviewFilter('all', this)">Все</button>
+              <button type="button" class="filter-btn" data-filter="wrong" onclick="setReviewFilter('wrong', this)">Только ошибки</button>
+              <button type="button" class="filter-btn" data-filter="correct" onclick="setReviewFilter('correct', this)">Верные</button>
+            </div>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Материалы сформированы по текстам тестов первичной аккредитации специалистов «Лечебное дело» и клинических рекомендаций по артериальной гипертензии Минздрава РФ.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'medakkred_w1_d2_state_v1';
+    const QUESTIONS = [
+      {
+        topic: `Обследование и ПОМ`,
+        stem: `Выявление повышения АД до 160/100 мм рт. ст., ЧСС 76 в мин, извитости сосудов глазного дна и сужения артериол, признаков ГЛЖ на ЭКГ при нормальных показателях ОАМ, креатинина и электролитов крови свидетельствует в пользу:`,
+        options: [`случайной АГ`, `эссенциальной артериальной гипертензии (гипертоническая болезнь) II стадии`, `высокой вероятности вазоренальной АГ`, `эндокринной симптоматической АГ`],
+        correct: 1,
+        explanation: `По цифрам 160/100 мм рт. ст. — это II степень, но стадию выставляют не по тонометру, а по состоянию органов-мишеней. Наличие ГЛЖ на ЭКГ и изменений сосудов глазного дна указывает на бессимптомное поражение органов-мишеней (II стадия). Нормальные показатели ОАМ, креатинина и электролитов исключают почечную и эндокринную симптоматическую гипертензию.`,
+        trap: `Ошибочно ориентироваться только на цифры давления (160/100) и ставить I стадию или искать почечную АГ при абсолютно нормальных анализах мочи и креатинина.`
+      },
+      {
+        topic: `Функция почек и диагностика`,
+        stem: `Обследование пациента 40 лет с артериальной гипертензией целесообразно начать с исследования функции:`,
+        options: [`почек`, `щитовидной железы`, `сердца (исключить клапанные пороки)`, `надпочечников`],
+        correct: 0,
+        explanation: `Почки являются одновременно и «виновником», и «жертвой» артериальной гипертензии. Определение креатинина, расчёт СКФ и общий анализ мочи необходимы на самом первом этапе для исключения ренопаренхиматозной АГ и оценки поражения органов-мишеней.`,
+        trap: `Начинать обследование молодого или среднего возраста пациента с поиска редких эндокринных опухолей, пропуская базовый скрининг почек.`
+      },
+      {
+        topic: `Обследование при АГ`,
+        stem: `При обследовании пациента с артериальной гипертензией в первую очередь необходимо исключить вторичный характер болезни и оценить состояние:`,
+        options: [`печени и селезёнки (УЗИ органов брюшной полости)`, `лёгких и бронхов (спирометрия)`, `сердца и почек (УЗИ сердца и почек)`, `желудка и двенадцатиперстной кишки (ЭГДС)`],
+        correct: 2,
+        explanation: `Первичный клинический маршрут при АГ включает исключение симптоматических (вторичных) причин и оценку главных органов-мишеней с помощью ЭКГ, ЭхоКГ (УЗИ сердца) и УЗИ почек.`,
+        trap: `Подменять обязательное обследование сердца и почек рутинным УЗИ органов брюшной полости.`
+      },
+      {
+        topic: `Дифференциальная диагностика`,
+        stem: `Дифференциальную диагностику эссенциальной артериальной гипертензии следует проводить с:`,
+        options: [`нейроциркуляторной дистонией по гипотоническому типу`, `хронической сердечной недостаточностью со сниженной ФВ`, `стабильной стенокардией напряжения`, `вторичными артериальными гипертензиями`],
+        correct: 3,
+        explanation: `Гипертоническая болезнь (эссенциальная АГ) — это диагноз, требующий исключения вторичных (симптоматических) АГ: почечных, реноваскулярных, эндокринных (феохромоцитома, синдром Конна, тиреотоксикоз, гиперкортицизм) и сосудистых (коарктация аорты, болезнь Такаясу).`,
+        trap: `Путать дифференциальную диагностику самой АГ с оценкой её осложнений (ИБС, ХСН).`
+      },
+      {
+        topic: `Обследование и ПОМ`,
+        stem: `У пациентов с артериальной гипертензией и высоким сердечно-сосудистым риском рекомендовано:`,
+        options: [`фибробронхоскопия`, `исследование глазного дна`, `стернальная пункция`, `импедансометрия пищевода`],
+        correct: 1,
+        explanation: `Офтальмоскопия (исследование глазного дна) у больных АГ с высоким риском позволяет выявить гипертоническую ангиопатию и ретинопатию сетчатки (сужение артериол, извитость вен, кровоизлияния), что уточняет стадию ГБ.`,
+        trap: `Забывать про глаза как один из классических органов-мишеней при артериальной гипертензии.`
+      },
+      {
+        topic: `Обследование при АГ`,
+        stem: `Для выявления скрытой ишемии миокарда у пациентов с артериальной гипертензией требуется проведение:`,
+        options: [`ЭКГ-теста с нагрузкой`, `спирометрии с бронхолитиком`, `рентгенографии органов грудной клетки`, `исследования ванилилминдальной кислоты в моче`],
+        correct: 0,
+        explanation: `При подозрении на сопутствующую коронарную патологию или скрытую ишемию у пациента с АГ назначается нагрузочная ЭКГ-проба (велоэргометрия, тредмил-тест) или стресс-визуализация.`,
+        trap: `Полагать, что обычная ЭКГ в покое или суточный монитор АД (СМАД) способны заменить нагрузочный тест для выявления скрытой ишемии.`
+      },
+      {
+        topic: `Обследование и ПОМ`,
+        stem: `Дополнительным инструментальным методом обследования больных артериальной гипертензией для выявления бессимптомного атеросклероза является:`,
+        options: [`колоноскопия`, `эзофагогастродуоденоскопия`, `УЗИ сонных артерий (дуплексное сканирование брахиоцефальных артерий)`, `обзорная рентгенография костей таза`],
+        correct: 2,
+        explanation: `Дуплексное сканирование сонных (брахиоцефальных) артерий оценивает толщину комплекса интима-медиа и наличие атеросклеротических бляшек, что позволяет выявить бессимптомное поражение сосудов как органа-мишени.`,
+        trap: `Не учитывать сонные артерии при оценке субклинического ПОМ у пациентов с АГ.`
+      },
+      {
+        topic: `Обследование и ПОМ`,
+        stem: `Лодыжечно-плечевой индекс (ЛПИ) у пациента с артериальной гипертензией определяется при:`,
+        options: [`подозрении на первичный гиперальдостеронизм`, `подозрении на периферический атеросклероз`, `подозрении на тиреотоксикоз`, `остром постстрептококковом гломерулонефрите`],
+        correct: 1,
+        explanation: `Измерение лодыжечно-плечевого индекса (снижение менее 0,9) выявляет стенозирующее атеросклеротическое поражение артерий нижних конечностей и переводит пациента в категорию более высокого риска.`,
+        trap: `Путать ЛПИ с измерением асимметрии давления на правой и левой руках при болезни Такаясу.`
+      },
+      {
+        topic: `Обследование и ПОМ`,
+        stem: `К физикальным признакам поражения органов-мишеней у больного артериальной гипертензией можно отнести:`,
+        options: [`узелки Гебердена на дистальных суставах кистей`, `влажные мелкопузырчатые хрипы в нижних отделах лёгких`, `высокое пульсовое давление`, `положительный симптом Пастернацкого`],
+        correct: 2,
+        explanation: `Высокое пульсовое давление (разница между САД и ДАД >= 60 мм рт. ст. у пожилых) при физикальном обследовании отражает повышение артериальной жёсткости крупных сосудов (аорты) — признак поражения органов-мишеней.`,
+        trap: `Искать среди физикальных признаков ПОМ симптомы заболеваний суставов, лёгких или пиелонефрита.`
+      },
+      {
+        topic: `ЭКГ при АГ`,
+        stem: `К признакам гипертрофии левого желудочка (поражения органов-мишеней) на ЭКГ относится индекс Соколова–Лайона более:`,
+        options: [`1,5 мВ (15 мм)`, `2,5 мВ (25 мм)`, `3,5 мВ (35 мм)`, `5,0 мВ (50 мм)`],
+        correct: 2,
+        explanation: `Вольтажный индекс Соколова–Лайона (сумма амплитуды зубца S в V1 и зубца R в V5 или V6) более 35 мм (> 3,5 мВ) является классическим ЭКГ-критерием гипертрофии левого желудочка (II стадия ГБ).`,
+        trap: `Путать миллиметры и милливольты или занижать порог до 25 мм.`
+      },
+      {
+        topic: `ЭКГ при АГ`,
+        stem: `На ЭКГ гипертрофия левого желудочка при артериальной гипертензии проявляется вольтажными критериями:`,
+        options: [`RV5, V6 > RV4 и RaVL > 11 мм`, `независимость предсердных зубцов P и комплексов QRS`, `диффузная вогнутая элевация сегмента ST во всех отведениях`, `появление первой положительной фазы зубца P в V1`],
+        correct: 0,
+        explanation: `Увеличение массы миокарда левого желудочка усиливает потенциал левых грудных и боковых отведений: амплитуда зубца R в V5–V6 превышает RV4, а RaVL составляет более 11 мм (> 1,1 мВ).`,
+        trap: `Путать признаки ГЛЖ с ЭКГ-картиной полной АВ-блокады (независимость P и QRS) или острого перикардита (диффузная элевация ST).`
+      },
+      {
+        topic: `Диагностические пороги АД`,
+        stem: `При проведении профосмотров критериями артериальной гипертонии являются цифры АД (мм рт. ст.):`,
+        options: [`160 / 95`, `160 / 90`, `130 / 80`, `140 / 90`],
+        correct: 3,
+        explanation: `Порог офисного АД >= 140/90 мм рт. ст. установлен в клинических рекомендациях для выявления артериальной гипертензии и своевременного предотвращения сосудистых катастроф в популяции.`,
+        trap: `Занижать диагностический порог до целевого (130/80) или завышать до устаревших критериев (160/95).`
+      },
+      {
+        topic: `Шкала SCORE`,
+        stem: `Для определения сердечно-сосудистого риска для первичной профилактики согласно рекомендациям Российского кардиологического общества используется индекс:`,
+        options: [`Фраменгемский`, `AHA/ACC`, `SCORE`, `NYHA`],
+        correct: 2,
+        explanation: `Шкала SCORE оценивает 10-летний риск смертельных сердечно-сосудистых осложнений по возрасту, полу, курению, уровню систолического АД и общего холестерина.`,
+        trap: `Путать профилактическую шкалу SCORE с классификацией тяжести ХСН (NYHA) или американскими калькуляторами.`
+      },
+      {
+        topic: `Шкала SCORE`,
+        stem: `У бессимптомных больных АГ без сердечно-сосудистых заболеваний, ХБП и сахарного диабета рекомендуется стратификация риска с помощью модели:`,
+        options: [`CURB-65`, `SCORE`, `HCM Risk-SCD`, `Трулав–Уиттс`],
+        correct: 1,
+        explanation: `Шкала SCORE применяется именно у пациентов без уже установленных ССЗ, ХБП и СД (у больных с ИБС, ХБП или СД риск уже автоматически высокий или очень высокий без расчёта по SCORE).`,
+        trap: `Пытаться применять шкалу SCORE у пациентов со стабильной стенокардией или перенесённым инфарктом, где её использование невозможно.`
+      },
+      {
+        topic: `Факторы риска при АГ`,
+        stem: `Немодифицируемым фактором риска сердечно-сосудистых заболеваний у пациентов с АГ является:`,
+        options: [`сахарный диабет`, `курение`, `ожирение`, `возраст`],
+        correct: 3,
+        explanation: `Возраст невозможно изменить — с каждым десятилетием жёсткость сосудов и риск инфаркта и инсульта возрастают независимо от образа жизни. Курение, ожирение и сахарный диабет поддаются коррекции.`,
+        trap: `Принимать сахарный диабет за немодифицируемый фактор, хотя уровень гликемии и риски можно контролировать терапией и диетой.`
+      },
+      {
+        topic: `Факторы риска при АГ`,
+        stem: `К факторам сердечно-сосудистого риска при артериальной гипертензии относится курение и:`,
+        options: [`дислипидемия`, `низкий рост`, `гипогликемия`, `нормохромная анемия`],
+        correct: 0,
+        explanation: `Дислипидемия (повышение общего холестерина, ХС-ЛПНП, триглицеридов или снижение ЛПВП) вместе с курением, возрастом и ожирением входит в основные факторы сердечно-сосудистого риска при АГ.`,
+        trap: `Недооценивать обязательность оценки липидного профиля у каждого пациента с впервые выявленной АГ.`
+      },
+      {
+        topic: `Стратификация риска`,
+        stem: `К цереброваскулярным заболеваниям, которые учитываются при стратификации риска у пациентов с АГ, относят:`,
+        options: [`гипертрофию левого желудочка`, `ишемический инсульт`, `микроальбуминурию`, `повышение пульсового давления`],
+        correct: 1,
+        explanation: `Ишемический или геморрагический инсульт и транзиторная ишемическая атака (ТИА) относятся к ассоциированным клиническим состояниям (АКС) — они автоматически переводят пациента в III стадию ГБ и категорию очень высокого риска.`,
+        trap: `Путать цереброваскулярные АКС (инсульт) с бессимптомным поражением органов-мишеней (ГЛЖ, микроальбуминурия).`
+      },
+      {
+        topic: `Функция почек при АГ`,
+        stem: `Для оценки функции почек и выявления раннего поражения органов-мишеней у пациента с АГ необходимо определить уровень:`,
+        options: [`микроальбуминурии`, `щелочной фосфатазы`, `амилазы крови`, `непрямого билирубина`],
+        correct: 0,
+        explanation: `Микроальбуминурия (30–300 мг/сут) — ранний маркер гипертонического и диабетического поражения клубочкового фильтра, позволяющий выявить II стадию ГБ ещё до падения СКФ.`,
+        trap: `Ограничиваться только общим анализом мочи, в котором микроальбуминурия не определяется.`
+      },
+      {
+        topic: `Функция почек при АГ`,
+        stem: `Пациенту выполнен расчёт СКФ. Для уточнения стадии поражения почек необходимо:`,
+        options: [`выполнить рентгенографию стоп`, `оценить соотношение альбумин/креатинин в разовой (утренней) порции мочи`, `провести дыхательный тест на H. pylori`, `определить уровень пепсиногена I в крови`],
+        correct: 1,
+        explanation: `Современная классификация ХБП строится по двум осям: категория СКФ (C1–C5) и категория альбуминурии (A1–A3), для оценки которой определяют соотношение альбумин/креатинин в утренней порции мочи.`,
+        trap: `Определять стадию ХБП исключительно по уровню сывороточного креатинина без расчёта СКФ и оценки альбуминурии.`
+      },
+      {
+        topic: `Функция почек и ХБП`,
+        stem: `Критерием II стадии хронической болезни почек является СКФ (мл/мин):`,
+        options: [`30–44`, `60–89`, `45–59`, `15–29`],
+        correct: 1,
+        explanation: `II стадия ХБП характеризуется незначительным снижением СКФ (60–89 мл/мин/1,73 м²) при наличии признаков повреждения почек (альбуминурия, изменения осадка или по УЗИ). Граница 60 мл/мин является переломной перед III стадией.`,
+        trap: `Путать II и III стадии ХБП (где СКФ падает ниже 60 мл/мин).`
+      },
+      {
+        topic: `Функция почек и ХБП`,
+        stem: `В анализах выявлено: скорость клубочковой фильтрации = 40,5 мл/мин, микроальбуминурия = 250 мг/г. Следовательно, диагноз почечной патологии следует сформулировать как:`,
+        options: [`хроническая болезнь почек 3a, А1`, `хроническая болезнь почек 2, А3`, `хроническая болезнь почек 3b, А2`, `хроническая болезнь почек 4, А2`],
+        correct: 2,
+        explanation: `СКФ в диапазоне 30–44 мл/мин соответствует стадии C3b (40,5 мл/мин), а альбуминурия в пределах 30–300 мг/г (250 мг/г) соответствует категории A2 (высокая альбуминурия).`,
+        trap: `Путать подстадии 3a (45–59 мл/мин) и 3b (30–44 мл/мин) или относить 250 мг/г к A3 (> 300 мг/г).`
+      },
+      {
+        topic: `Функция почек и стадии ГБ`,
+        stem: `Стадия III гипертонической болезни подразумевает наличие ХБП со СКФ (в мл/мин/1,73 м²):`,
+        options: [`60–89`, `30–59`, `> 50`, `< 30`],
+        correct: 3,
+        explanation: `Снижение СКФ менее 30 мл/мин/1,73 м² соответствует 4–5 стадии ХБП и является ассоциированным клиническим состоянием (АКС), которое автоматически определяет III стадию гипертонической болезни.`,
+        trap: `Относить ХБП 3 стадии (СКФ 30–59) к III стадии ГБ — умеренное снижение СКФ (30–59) относится ко II стадии ГБ.`
+      },
+      {
+        topic: `Диспансерное наблюдение`,
+        stem: `Больные с гипертонической болезнью 1 степени приглашаются к врачу-терапевту для диспансерного наблюдения в год (раз):`,
+        options: [`3`, `1`, `2`, `4`],
+        correct: 2,
+        explanation: `Диспансерное наблюдение раз в полгода (2 раза в год) позволяет врачу контролировать эффективность терапии, целевое АД и приверженность пациента лечению.`,
+        trap: `Выбирать 1 раз в год, путая диспансерное наблюдение больного АГ с профилактическим осмотром здорового человека.`
+      },
+      {
+        topic: `Диспансерное наблюдение`,
+        stem: `Регулярность профилактических посещений врача при диспансерном наблюдении пациентов с АГ 2–3 степени должна составлять не менее:`,
+        options: [`2 раз в год`, `1 раза в год`, `1 раза в 2 года`, `1 раза в 3 года`],
+        correct: 0,
+        explanation: `При стабильном достижении целевого АД у пациентов с АГ 2–3 степени частота плановых профилактических визитов в рамках диспансерного наблюдения составляет не менее 2 раз в год (при высоком риске — чаще).`,
+        trap: `Назначать контрольные осмотры реже одного раза в полгода у пациентов со II–III степенью гипертензии.`
+      },
+      {
+        topic: `Диспансерное наблюдение`,
+        stem: `Диспансерное наблюдение больных с АГ в сочетании с ИБС, ЦВБ или ХПН проводится с частотой не менее 1 раза в (месяцах):`,
+        options: [`6`, `3`, `12`, `1`],
+        correct: 1,
+        explanation: `Сочетание АГ с ассоциированными состояниями (ИБС, цереброваскулярная болезнь, почечная недостаточность) переводит пациента в группу очень высокого риска — контроль необходим каждые 3 месяца (ежеквартально).`,
+        trap: `Выбирать 6 месяцев, как при «чистой» неосложнённой гипертензии, игнорируя наличие ИБС или ХПН.`
+      },
+      {
+        topic: `Диспансерное наблюдение`,
+        stem: `Больной с АД 220/120 мм рт. ст. и II стадией АГ должен стоять на учёте у:`,
+        options: [`терапевта участкового`, `зав. отделением`, `врача-кардиолога`, `нефролога`],
+        correct: 2,
+        explanation: `Тяжёлая артериальная гипертензия (III степень по цифрам АД — 220/120) несёт высокий риск сердечно-сосудистых осложнений и требует специализированного контроля и подбора комбинированной терапии у врача-кардиолога.`,
+        trap: `Автоматически выбирать участкового терапевта, считая, что любую гипертензию ведёт только терапевт, игнорируя критический уровень АД.`
+      },
+      {
+        topic: `Диспансерное наблюдение`,
+        stem: `Всем пациентам с АГ, которым была назначена антигипертензивная терапия, рекомендуется проводить плановые визиты к врачу для оценки переносимости и эффективности лечения до достижения целевого АД с интервалом в:`,
+        options: [`3–4 недели`, `6 месяцев`, `1 год`, `2–3 дня`],
+        correct: 0,
+        explanation: `На этапе титрации и подбора препаратов визиты каждые 3–4 недели позволяют оценить развёрнутый антигипертензивный эффект и вовремя скорректировать дозу или комбинацию.`,
+        trap: `Оценивать эффективность терапии слишком рано (через несколько дней), когда действие многих препаратов ещё не вышло на плато, либо откладывать контроль на полгода.`
+      },
+      {
+        topic: `Диспансерное наблюдение`,
+        stem: `В рамках диспансерного наблюдения больных с артериальной гипертензией оценивают факторы риска и поражение органов-мишеней не реже чем:`,
+        options: [`1 раз в 3 года`, `1 раз в год`, `1 раз в 5 лет`, `однократно при постановке диагноза`],
+        correct: 1,
+        explanation: `Ежегодный скрининг факторов риска (липидный профиль, глюкоза) и поражения органов-мишеней (ЭКГ, креатинин/СКФ, альбуминурия) обязателен для отслеживания динамики и своевременного усиления терапии.`,
+        trap: `Ограничиваться только измерением АД на визите, не пересматривая лабораторные маркеры и ЭКГ ежегодно.`
+      },
+      {
+        topic: `Реноваскулярная АГ`,
+        stem: `Среди симптоматических артериальных гипертензий, помимо феохромоцитомы, наиболее часто «злокачественная» АГ возникает при:`,
+        options: [`синдроме Конна`, `тиреотоксикозе`, `реноваскулярной`, `мочекаменной болезни`],
+        correct: 2,
+        explanation: `Стеноз почечной артерии вызывает ишемию почки и мощнейшую активацию ренин-ангиотензин-альдостероновой системы. У пациентов развивается резистентная тяжёлая гипертензия (> 180/110 мм рт. ст.) с быстрым поражением органов-мишеней.`,
+        trap: `Выбирать синдром Конна, при котором АГ обычно протекает более мягко и сопровождается гипокалиемией.`
+      },
+      {
+        topic: `Реноваскулярная АГ`,
+        stem: `Абдоминальный сосудистый шум выслушивается при:`,
+        options: [`недостаточности аортального клапана`, `ренопаренхиматозной АГ`, `феохромоцитоме`, `реноваскулярной артериальной гипертензии`],
+        correct: 3,
+        explanation: `Турбулентный ток крови через суженную почечную артерию создаёт характерный систолический шум, слышный в эпигастрии или боковых областях живота — один из немногих патогномоничных признаков вторичной АГ и прямой повод для УЗДГ сосудов почек.`,
+        trap: `Путать реноваскулярную гипертензию (сужение артерии) с ренопаренхиматозной (воспаление/кисты самой ткани почки), при которой сосудистого шума нет.`
+      },
+      {
+        topic: `Стеноз почечных артерий`,
+        stem: `При двустороннем стенозе почечных артерий противопоказаны:`,
+        options: [`ингибиторы ангиотензинпревращающего фермента`, `блокаторы кальциевых каналов`, `агонисты имидазолиновых рецепторов`, `диуретики`],
+        correct: 0,
+        explanation: `При двустороннем стенозе почечных артерий клубочковая фильтрация поддерживается спазмом выносящей артериолы под действием ангиотензина II. Ингибиторы АПФ (как и БРА) снимают этот спазм, вызывая резкое падение фильтрации и острую почечную недостаточность.`,
+        trap: `Назначать иАПФ любому пациенту с высоким давлением и больными почками, не исключив двусторонний стеноз почечных артерий.`
+      },
+      {
+        topic: `Стеноз почечных артерий`,
+        stem: `Абсолютным противопоказанием для назначения ингибиторов АПФ является:`,
+        options: [`низкий уровень ренина в плазме`, `умеренное повышение АД`, `двусторонний стеноз почечных артерий`, `повышение креатинина в крови до 2 мг`],
+        correct: 2,
+        explanation: `Помимо беременности, гиперкалиемии и ангионевротического отёка в анамнезе, абсолютным противопоказанием к иАПФ является двусторонний стеноз почечных артерий (или стеноз артерии единственной почки) из-за риска острой почечной недостаточности.`,
+        trap: `Считать абсолютным противопоказанием любое умеренное повышение креатинина на старте терапии (допустимо транзиторное повышение на 15–30%, но не двусторонний стеноз).`
+      },
+      {
+        topic: `Болезнь Такаясу`,
+        stem: `Асимметрия АД на руках характерна для:`,
+        options: [`синдрома Конна`, `неспецифического аортоартериита`, `триады Фалло`, `дефекта межжелудочковой перегородки`],
+        correct: 1,
+        explanation: `При неспецифическом аортоартериите (болезни Такаясу) аутоиммунное воспаление стенок аорты и её крупных ветвей ведёт к сужению подключичных артерий. Клинически это проявляется разницей пульса и АД > 20 мм рт. ст. между руками («болезнь отсутствия пульса»).`,
+        trap: `Связывать разницу АД между правой и левой руками с эндокринными опухолями надпочечников или пороками перегородок сердца.`
+      },
+      {
+        topic: `Болезнь Такаясу`,
+        stem: `Вероятным диагнозом у женщины 22 лет с асимметрией пульса и АД на руках является:`,
+        options: [`открытый артериальный проток`, `гранулематоз Вегенера`, `артериит Такаясу`, `коарктация аорты`],
+        correct: 2,
+        explanation: `Болезнь Такаясу — системный васкулит крупных сосудов, классически дебютирующий у молодых женщин до 40 лет. Разница АД между правой и левой рукой > 10–20 мм рт. ст. и ослабление пульса на одной руке — ключевой диагностический ориентир.`,
+        trap: `Выбирать коарктацию аорты, при которой разница АД наблюдается между верхними и нижними конечностями, а не между правой и левой рукой.`
+      },
+      {
+        topic: `Болезнь Такаясу`,
+        stem: `Грубый систолический шум над правой сонной артерией, отсутствие пульса на правой лучевой артерии и повышение артериального давления до 180/120 мм рт. ст. наиболее характерно для:`,
+        options: [`системной склеродермии`, `системной красной волчанки`, `гигантоклеточного артериита`, `неспецифического аортоартериита (болезни Такаясу)`],
+        correct: 3,
+        explanation: `Стеноз брахиоцефальных ветвей (сонной и подключичной артерий) создаёт турбулентный систолический шум над сонной артерией и исчезновение пульса на лучевой, а вовлечение почечных артерий вызывает тяжёлую вазоренальную гипертензию.`,
+        trap: `Спутать с системной склеродермией из-за сосудистого спазма (синдром Рейно) или с болезнью Хортона (височный артериит у пожилых).`
+      },
+      {
+        topic: `Коарктация аорты`,
+        stem: `В отличие от болезни Такаясу, для какого врождённого заболевания характерна асимметрия АД между верхними и нижними конечностями (высокое АД на руках при низком АД и ослабленном пульсе на ногах)?`,
+        options: [`коарктация аорты`, `дефект межпредсердной перегородки`, `синдром Конна`, `стеноз устья аорты`],
+        correct: 0,
+        explanation: `Коарктация аорты — врождённое сужение перешейка аорты ниже отхождения артерий к голове и рукам. В верхней половине туловища (на обеих руках) давление высокое, а ниже места сужения (на бедренных и тыльных артериях стоп) пульс резко ослаблен и АД низкое.`,
+        trap: `Смешивать две сосудистые причины АГ: болезнь Такаясу (асимметрия правая рука vs левая рука) и коарктацию аорты (асимметрия руки vs ноги).`
+      },
+      {
+        topic: `Феохромоцитома`,
+        stem: `Гипертонический криз с выраженной потливостью, тахикардией, головной болью и тремором конечностей наблюдается у больных:`,
+        options: [`гломерулонефритом`, `феохромоцитомой`, `синдромом Конна`, `гипертонической болезнью`],
+        correct: 1,
+        explanation: `Внезапный выброс катехоламинов (адреналина и норадреналина) опухолью мозгового слоя надпочечников запускает симпатоадреналовый криз с классической триадой: пульсирующая головная боль, профузная потливость и тахикардия с тремором и чувством страха.`,
+        trap: `Путать с синдромом Конна, где гипертензия чаще стабильная и сопровождается мышечной слабостью из-за гипокалиемии без бурных вегетативных кризов.`
+      },
+      {
+        topic: `Феохромоцитома`,
+        stem: `Для верификации феохромоцитомы наиболее информативно исследование в суточной моче:`,
+        options: [`кортизола`, `калия и натрия`, `свободных метанефрина и норметанефрина`, `альдостерона`],
+        correct: 2,
+        explanation: `Метаболиты катехоламинов (свободные метанефрин и норметанефрин) выводятся почками постоянно, даже вне криза, в отличие от самих гормонов, выбрасываемых приступами. Поэтому суточные метанефрины — «золотой стандарт» лабораторной диагностики феохромоцитомы.`,
+        trap: `Определять только сами адреналин и норадреналин вне приступа, что даёт ложноотрицательный результат.`
+      },
+      {
+        topic: `Феохромоцитома`,
+        stem: `Повышение содержания ванилилминдальной кислоты в суточной моче характерно для:`,
+        options: [`феохромоцитомы`, `синдрома Конна`, `болезни Иценко–Кушинга`, `первичного гиперпаратиреоза`],
+        correct: 0,
+        explanation: `Ванилилминдальная кислота (ВМК) является конечным продуктом метаболизма адреналина и норадреналина; её значительное повышение в суточной моче подтверждает избыточную продукцию катехоламинов при феохромоцитоме.`,
+        trap: `Путать ВМК с 5-оксииндолуксусной кислотой (5-ОИУК — маркер карциноидного синдрома).`
+      },
+      {
+        topic: `Феохромоцитома`,
+        stem: `Абсолютным диагностическим критерием артериальной гипертензии при феохромоцитоме является:`,
+        options: [`высокий уровень 5-ОИУК`, `низкий уровень катехоламинов в моче`, `увеличение альдостерона`, `наличие признаков опухоли надпочечника и гиперпродукции катехоламинов`],
+        correct: 3,
+        explanation: `Диагноз феохромоцитомы достоверен только при одновременном сочетании лабораторного подтверждения гиперпродукции катехоламинов (метанефрины) и топической визуализации опухоли надпочечника (КТ/МРТ).`,
+        trap: `Опираться на неспецифический маркер карциноидного синдрома (5-ОИУК) или выбирать увеличение альдостерона.`
+      },
+      {
+        topic: `Феохромоцитома и МЭН`,
+        stem: `Сочетание медуллярного рака щитовидной железы, феохромоцитомы и неврином слизистых оболочек является характерным для синдрома множественной эндокринной неоплазии:`,
+        options: [`тип 1`, `тип 2а`, `тип 2б`, `тип 4`],
+        correct: 2,
+        explanation: `Синдром МЭН 2б (синдром Горлина) объединяет медуллярный рак щитовидной железы, феохромоцитому и множественные невриномы слизистых (узелки на языке, губах и веках), а также марфаноподобную внешность. Обнаружение неврином требует немедленного скрининга феохромоцитомы.`,
+        trap: `Путать МЭН 2а (медуллярный рак + феохромоцитома + гиперпаратиреоз) с МЭН 2б (где вместо гиперпаратиреоза — невриномы слизистых).`
+      },
+      {
+        topic: `Синдром Конна`,
+        stem: `При исследовании крови у больных с синдромом Конна чаще всего обнаруживается:`,
+        options: [`повышение концентрации альдостерона`, `снижение альдостерона`, `повышение ренина`, `повышение катехоламинов`],
+        correct: 0,
+        explanation: `При альдостероме (первичном гиперальдостеронизме) автономная гиперпродукция альдостерона в коре надпочечников ведёт к задержке натрия и воды и потере калия. Клинически это сочетается с АГ и мышечной слабостью из-за гипокалиемии.`,
+        trap: `Выбирать повышение ренина (характерно для вторичного гиперальдостеронизма при стенозе почечной артерии) или катехоламины (феохромоцитома).`
+      },
+      {
+        topic: `Синдром Конна`,
+        stem: `Первичный гиперальдостеронизм (синдром Конна) подтверждается высоким альдостероном в сочетании с:`,
+        options: [`высокой активностью ренина плазмы`, `нестимулируемым низким уровнем ренина`, `выраженной гиперкалиемией`, `высоким уровнем АКТГ`],
+        correct: 1,
+        explanation: `Избыток альдостерона при аденоме надпочечников вызывает гиперволемию, которая по принципу отрицательной обратной связи полностью подавляет выработку ренина почками — низкий нестимулируемый ренин отличает первичный процесс от вторичного.`,
+        trap: `Не обращать внимания на уровень ренина, оценивая только альдостерон (при реноваскулярной АГ повышены и альдостерон, и ренин).`
+      },
+      {
+        topic: `Синдром Конна`,
+        stem: `Препаратом выбора для лечения синдрома Конна (первичного гиперальдостеронизма) является:`,
+        options: [`антагонист кальция`, `бета-адреноблокатор`, `антагонист рецепторов 1 типа к ангиотензину II`, `антагонист альдостерона`],
+        correct: 3,
+        explanation: `Антагонист минералокортикоидных рецепторов (спиронолактон или эплеренон, у молодых мужчин предпочтительнее эплеренон из-за отсутствия гинекомастии) напрямую блокирует действие альдостерона, нормализуя АД и уровень калия.`,
+        trap: `Назначать обычные гипотензивные средства без блокады рецепторов альдостерона, что не устраняет гипокалиемию и патогенетическую причину АГ.`
+      },
+      {
+        topic: `Гипертиреоз и АГ`,
+        stem: `Основным исследованием в диагностике тиреотоксикоза (одной из причин симптоматической АГ) является:`,
+        options: [`пункционная биопсия узла`, `определение гормонов ТТГ, Т3, Т4`, `определение антител к тиреоидной пероксидазе`, `УЗИ щитовидной железы`],
+        correct: 1,
+        explanation: `Диагноз тиреотоксикоз верифицируется лабораторно по уровню ТТГ и свободных тиреоидных гормонов (Т3, Т4). Избыток гормонов щитовидной железы вызывает систолическую гипертензию, тахикардию, снижение массы тела и возбудимость.`,
+        trap: `Начинать диагностику функционального состояния щитовидной железы с УЗИ или пункции вместо гормонального профиля (ТТГ, св. Т4, св. Т3).`
+      },
+      {
+        topic: `Гипертиреоз и АГ`,
+        stem: `Какие изменения уровня тиреоидных и тиреотропного гормонов характерны для манифестного тиреотоксикоза?`,
+        options: [`Т3 – норма; Т4 – снижен; ТТГ – повышен`, `Т3 – норма; Т4 – норма; ТТГ – снижен`, `Т3 – повышен; Т4 – повышен; ТТГ – снижен`, `Т3 – повышен; Т4 – норма; ТТГ – норма`],
+        correct: 2,
+        explanation: `Избыток свободных Т3 и Т4 по механизму отрицательной обратной связи подавляет секрецию ТТГ гипофизом практически до нуля. При субклиническом тиреотоксикозе Т3 и Т4 остаются в норме, а при манифестном — оба повышены.`,
+        trap: `Путать манифестный тиреотоксикоз с субклиническим (Т3 и Т4 в норме) или с первичным гипотиреозом (Т4 снижен, ТТГ повышен).`
+      }
+    ];
+
+    const LETTERS = ['А', 'Б', 'В', 'Г'];
+    const TOTAL_Q = QUESTIONS.length;
+    const appState = {
+      screen: 'start',
+      studentName: '',
+      mode: 'full',
+      activeIndices: [],
+      currentPos: 0,
+      answers: {},
+      elapsedSeconds: 0,
+      startedAtIso: null,
+      finishedAtIso: null,
+      reviewFilter: 'all'
+    };
+    let timerHandle = null;
+
+    function byId(id) { return document.getElementById(id); }
+    function formatDuration(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+    function formatRuDate(iso) {
+      const d = iso ? new Date(iso) : new Date();
+      return isNaN(d.getTime()) ? '—' : d.toLocaleString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    function stopTimer() { if (timerHandle !== null) { clearInterval(timerHandle); timerHandle = null; } }
+    function startTimer() {
+      stopTimer();
+      timerHandle = setInterval(() => {
+        if (appState.screen === 'quiz') {
+          appState.elapsedSeconds += 1;
+          const el = byId('hud-timer');
+          if (el) el.textContent = formatDuration(appState.elapsedSeconds);
+          if (appState.elapsedSeconds % 10 === 0) persistState();
+        }
+      }, 1000);
+    }
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+    function showScreen(target) {
+      appState.screen = target;
+      ['start', 'quiz', 'results'].forEach(n => byId('screen-' + n)?.classList.toggle('is-active', n === target));
+      if (target === 'quiz') startTimer(); else stopTimer();
+    }
+    function getFullIndexList() { return Array.from({ length: TOTAL_Q }, (_, i) => i); }
+    function validateNameInput() {
+      const input = byId('student-name-input'), err = byId('student-name-error');
+      const raw = (input?.value || '').trim();
+      if (raw.length < 2) {
+        input?.classList.add('is-error');
+        if (err) err.textContent = 'Введите фамилию и имя (минимум 2 символа).';
+        input?.focus();
+        return '';
+      }
+      input?.classList.remove('is-error');
+      if (err) err.textContent = '';
+      return raw;
+    }
+    function handleStartSubmit() {
+      const name = validateNameInput();
+      if (!name) return;
+      Object.assign(appState, { studentName: name, mode: 'full', activeIndices: getFullIndexList(), currentPos: 0, answers: {}, elapsedSeconds: 0, startedAtIso: new Date().toISOString(), finishedAtIso: null, reviewFilter: 'all' });
+      showScreen('quiz'); renderQuiz(); persistState();
+    }
+    function startFreshQuiz() { handleStartSubmit(); }
+    function resumeSavedQuiz() {
+      const input = byId('student-name-input');
+      if (input && input.value.trim().length >= 2) appState.studentName = input.value.trim();
+      if (!appState.activeIndices.length) appState.activeIndices = getFullIndexList();
+      if (appState.screen === 'results') { showScreen('results'); renderResults(); } else { showScreen('quiz'); renderQuiz(); }
+    }
+    function computeStats(indices, ans) {
+      let solved = 0, correct = 0, wrong = 0;
+      indices.forEach(i => { if (typeof ans[i] === 'number') { solved++; ans[i] === QUESTIONS[i].correct ? correct++ : wrong++; } });
+      return { total: indices.length, solved, correct, wrong };
+    }
+    function renderQuiz() {
+      const indices = appState.activeIndices.length ? appState.activeIndices : getFullIndexList();
+      appState.currentPos = Math.max(0, Math.min(appState.currentPos, indices.length - 1));
+      const qIdx = indices[appState.currentPos], q = QUESTIONS[qIdx], chosen = appState.answers[qIdx], isAns = typeof chosen === 'number';
+      const stats = computeStats(indices, appState.answers);
+
+      byId('hud-student-name').textContent = appState.studentName;
+      byId('hud-timer').textContent = formatDuration(appState.elapsedSeconds);
+      byId('hud-correct').textContent = '✓ ' + stats.correct;
+      byId('hud-wrong').textContent = '✕ ' + stats.wrong;
+      byId('hud-progress-fill').style.width = (stats.total ? Math.round((stats.solved / stats.total) * 100) : 0) + '%';
+      byId('hud-counter').textContent = (appState.mode === 'errors' ? 'Работа над ошибками · ' : '') + `Вопрос ${appState.currentPos + 1} из ${stats.total} · Решено ${stats.solved}`;
+      const fBtn = byId('btn-finish-early'); fBtn.dataset.armed = 'false'; fBtn.textContent = 'Завершить и подвести итог';
+      byId('q-topic').textContent = q.topic;
+      byId('q-badge').textContent = `Вопрос ${qIdx + 1} / ${TOTAL_Q}`;
+      byId('q-stem').textContent = q.stem;
+
+      const list = byId('options-list'); list.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'option-btn';
+        if (isAns) {
+          btn.disabled = true;
+          btn.classList.add(idx === q.correct ? 'is-correct' : idx === chosen ? 'is-wrong' : 'is-dimmed');
+        } else {
+          btn.onclick = () => { appState.answers[qIdx] = idx; renderQuiz(); persistState(); };
+        }
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx] || idx + 1}</span><span class="option-text">${opt}</span>`;
+        list.appendChild(btn);
+      });
+
+      const expSlot = byId('explanation-slot'); expSlot.innerHTML = '';
+      if (isAns) {
+        const ok = chosen === q.correct;
+        expSlot.innerHTML = `<div class="explanation-box ${ok ? '' : 'is-wrong'}">
+          <div class="explanation-status ${ok ? 'is-ok' : 'is-err'}">${ok ? '✓ Верно! Объяснение:' : '✕ Ошибка. Правильный ответ: ' + q.options[q.correct]}</div>
+          <p class="explanation-text">${q.explanation}</p>
+          ${q.trap ? `<div class="trap-box"><span class="trap-label">Ловушка теста: </span>${q.trap}</div>` : ''}
+        </div>`;
+      }
+
+      byId('btn-prev').disabled = appState.currentPos === 0;
+      byId('btn-next').textContent = appState.currentPos === indices.length - 1 ? 'Завершить и показать итог →' : 'Следующий вопрос →';
+      byId('q-map-summary-meta').textContent = `${stats.solved} / ${stats.total}`;
+      const grid = byId('q-map-grid'); grid.innerHTML = '';
+      indices.forEach((qi, pos) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'q-map-item' + (pos === appState.currentPos ? ' is-current' : '') + (typeof appState.answers[qi] === 'number' ? (appState.answers[qi] === QUESTIONS[qi].correct ? ' is-ok' : ' is-err') : '');
+        b.textContent = qi + 1;
+        b.onclick = () => { appState.currentPos = pos; renderQuiz(); persistState(); };
+        grid.appendChild(b);
+      });
+    }
+    function goPrevQuestion() { if (appState.currentPos > 0) { appState.currentPos--; renderQuiz(); persistState(); } }
+    function goNextQuestion() {
+      const indices = appState.activeIndices.length ? appState.activeIndices : getFullIndexList();
+      if (appState.currentPos < indices.length - 1) { appState.currentPos++; renderQuiz(); persistState(); } else completeQuiz();
+    }
+    function finishQuizEarly(btn) {
+      const stats = computeStats(appState.activeIndices.length ? appState.activeIndices : getFullIndexList(), appState.answers);
+      if (stats.solved === stats.total || btn.dataset.armed === 'true') { btn.dataset.armed = 'false'; completeQuiz(); return; }
+      btn.dataset.armed = 'true'; btn.textContent = `Решено ${stats.solved} из ${stats.total}. Нажмите ещё раз`;
+    }
+    function completeQuiz() { appState.finishedAtIso = new Date().toISOString(); showScreen('results'); renderResults(); persistState(); }
+    function renderResults() {
+      const indices = appState.activeIndices.length ? appState.activeIndices : getFullIndexList();
+      const stats = computeStats(indices, appState.answers);
+      const acc = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+      byId('cert-mode-title').textContent = appState.mode === 'errors' ? 'Работа над ошибками: Диагностика АГ и вторичные АГ' : 'Итог дня: Диагностика АГ и вторичные АГ';
+      byId('cert-student-name').textContent = appState.studentName || 'Студент';
+      byId('cert-date').textContent = formatRuDate(appState.finishedAtIso);
+      byId('kpi-solved').textContent = `${stats.solved} / ${stats.total}`;
+      byId('kpi-solved-sub').textContent = `из ${stats.total} вопросов`;
+      byId('kpi-correct').textContent = stats.correct;
+      byId('kpi-accuracy').textContent = `${acc}% от всех`;
+      byId('kpi-wrong').textContent = stats.wrong;
+      const errTile = byId('kpi-errors-tile'), errSub = byId('kpi-errors-sub');
+      errTile.className = stats.wrong === 0 && stats.solved === stats.total ? 'kpi-tile is-ok' : 'kpi-tile is-err';
+      errSub.textContent = stats.wrong === 0 && stats.solved === stats.total ? 'без ошибок' : 'требуют разбора';
+      byId('kpi-time').textContent = formatDuration(appState.elapsedSeconds);
+      byId('cert-progress-fill').style.width = acc + '%';
+      const v = byId('cert-verdict');
+      if (stats.solved < stats.total) { v.className = 'verdict-badge is-warn'; v.textContent = `Решено не полностью (${stats.solved} из ${stats.total})`; }
+      else if (acc >= 70) { v.className = 'verdict-badge is-pass'; v.textContent = `✓ Зачёт сдан (${acc}%)`; }
+      else { v.className = 'verdict-badge is-warn'; v.textContent = `Повторите ошибки (${acc}%)`; }
+      const rBtn = byId('btn-retry-errors'); rBtn.style.display = stats.wrong > 0 ? 'inline-flex' : 'none'; rBtn.textContent = `Отработать ошибки (${stats.wrong})`;
+      renderReviewList(indices);
+    }
+    function setReviewFilter(f, btn) {
+      appState.reviewFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderReviewList(appState.activeIndices.length ? appState.activeIndices : getFullIndexList());
+      persistState();
+    }
+    function renderReviewList(indices) {
+      const c = byId('review-list'); c.innerHTML = '';
+      const f = appState.reviewFilter || 'all';
+      let count = 0;
+      indices.forEach(qi => {
+        const q = QUESTIONS[qi], ch = appState.answers[qi], isAns = typeof ch === 'number', ok = isAns && ch === q.correct;
+        if (f === 'wrong' && (ok || !isAns)) return;
+        if (f === 'correct' && !ok) return;
+        count++;
+        const el = document.createElement('div');
+        el.className = 'review-item ' + (isAns ? (ok ? 'is-ok' : 'is-err') : '');
+        el.innerHTML = `<div class="review-item-head"><span class="q-topic-tag">Вопрос ${qi + 1} · ${q.topic}</span><span class="index-num">${!isAns ? 'Пропущен' : ok ? '✓ Верно' : '✕ Ошибка'}</span></div>
+          <p class="review-q-text">${q.stem}</p>
+          ${isAns && !ok ? `<p class="review-ans"><strong>Ваш ответ:</strong> ${q.options[ch]}</p>` : ''}
+          <p class="review-ans"><strong>Правильный ответ:</strong> ${q.options[q.correct]}</p>
+          <p class="review-ans" style="color: var(--on-surface-variant);">${q.explanation}</p>`;
+        c.appendChild(el);
+      });
+      if (!count) c.innerHTML = `<p style="color: var(--on-surface-variant); margin: 0;">Нет вопросов по выбранному фильтру.</p>`;
+    }
+    function startErrorsDrill() {
+      const indices = (appState.activeIndices.length ? appState.activeIndices : getFullIndexList()).filter(i => typeof appState.answers[i] === 'number' && appState.answers[i] !== QUESTIONS[i].correct);
+      if (!indices.length) return;
+      Object.assign(appState, { mode: 'errors', activeIndices: indices, currentPos: 0, answers: {}, elapsedSeconds: 0, startedAtIso: new Date().toISOString(), finishedAtIso: null, reviewFilter: 'all' });
+      showScreen('quiz'); renderQuiz(); persistState();
+    }
+    function confirmFullRestart(btn) {
+      if (btn.dataset.armed !== 'true') { btn.dataset.armed = 'true'; btn.textContent = 'Начать заново с 1-го вопроса? Нажмите ещё раз'; return; }
+      btn.dataset.armed = 'false';
+      Object.assign(appState, { mode: 'full', activeIndices: getFullIndexList(), currentPos: 0, answers: {}, elapsedSeconds: 0, startedAtIso: new Date().toISOString(), finishedAtIso: null, reviewFilter: 'all' });
+      showScreen('quiz'); renderQuiz(); persistState();
+    }
+    function downloadResultText() {
+      const stats = computeStats(appState.activeIndices.length ? appState.activeIndices : getFullIndexList(), appState.answers);
+      const acc = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+      const text = [
+        'МЕДАККРЕД · Школа «МЕДиЯ»',
+        'Неделя 1, День 2 (Среда) — Диагностика АГ и вторичные АГ',
+        'Студент: ' + appState.studentName,
+        'Дата: ' + formatRuDate(appState.finishedAtIso),
+        `Решено: ${stats.solved} из ${stats.total}`,
+        `Правильно: ${stats.correct} (${acc}%)`,
+        `Ошибок: ${stats.wrong}`,
+        'Время: ' + formatDuration(appState.elapsedSeconds)
+      ].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      a.download = 'medakkred_den2_itog.txt';
+      a.click();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const ni = byId('student-name-input');
+      ni?.addEventListener('keydown', e => { if (e.key === 'Enter') handleStartSubmit(); });
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          Object.assign(appState, saved);
+          if (ni && appState.studentName) ni.value = appState.studentName;
+          const stats = computeStats(appState.activeIndices.length ? appState.activeIndices : getFullIndexList(), appState.answers);
+          if (appState.screen === 'results' && appState.studentName) { showScreen('results'); renderResults(); }
+          else if ((appState.screen === 'quiz' || stats.solved > 0) && appState.studentName) {
+            byId('resume-summary').textContent = `${appState.studentName} · решено ${stats.solved} из ${stats.total} (правильно ${stats.correct})`;
+            byId('resume-banner').style.display = 'block';
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
